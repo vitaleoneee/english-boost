@@ -156,13 +156,14 @@ USE_I18N = True
 LANGUAGES = [
     ("en", "English"),
     ("ru", "Russian"),
+    ("uk", "Ukrainian"),
 ]
 
 LOCALE_PATHS = [
     BASE_DIR.parent / "locale",
 ]
 
-TIME_ZONE = "Europe/Kiev"
+TIME_ZONE = "Europe/Kyiv"
 
 USE_TZ = True
 
