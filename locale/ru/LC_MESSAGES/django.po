@@ -318,10 +318,8 @@ msgid "Previous page"
 msgstr ""
 
 #: .\apps\dictionary\templates\django_tables2\dictionary_bootstrap5.html:18
-#, fuzzy
-#| msgid "Next review"
 msgid "Next page"
-msgstr "Следующее повторение"
+msgstr "Следующая страница"
 
 #: .\apps\dictionary\views.py:99
 msgid "A word with this English and Russian translation already exists."
@@ -393,8 +391,6 @@ msgid "First Review"
 msgstr "Первое повторение"
 
 #: .\apps\progress\constants.py:23
-#, fuzzy
-#| msgid "Spaced repetition"
 msgid "Power of Repetition"
 msgstr "Сила повторения"
 
@@ -429,8 +425,6 @@ msgid "Incorrect. The word \"{}\" has been reset."
 msgstr "Неверно. Слово «{}» начато заново."
 
 #: .\apps\progress\forms.py:8
-#, fuzzy
-#| msgid "Translation:"
 msgid "Enter translation"
 msgstr "Введите перевод"
 

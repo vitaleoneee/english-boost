@@ -105,10 +105,11 @@ class DictionaryTable(tables.Table):
         word_js = escapejs(record.english_name)
         return format_html(
             '<button type="button" class="btn btn-sm btn-outline-secondary pronunciation-btn" '
-            'onclick="playAudio(\'{}\')" data-bs-toggle="tooltip" data-bs-placement="top" title="Play pronunciation">'
+            'onclick="playAudio(\'{}\')" data-bs-toggle="tooltip" data-bs-placement="top" title="{}">'
             '<i class="bi bi-play-fill"></i>'
             "</button>",
             word_js,
+            _("Play pronunciation"),
         )
 
     def render_topics(self, record):
