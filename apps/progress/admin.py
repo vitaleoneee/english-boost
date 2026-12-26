@@ -21,11 +21,11 @@ class UserSRSAdmin(ModelAdmin):
 
 @admin.register(Achievement)
 class AchievementAdmin(ModelAdmin):
-    search_fields = ("name", "description")
+    search_fields = ("code", "name", "description")
     list_filter = ("is_secret",)
     compressed_fields = True
     warn_unsaved_form = True
-    list_display = ("id", "name", "icon", "is_secret", "description")
+    list_display = ("id", "code", "name", "icon", "is_secret", "description")
 
 
 @admin.register(UserAchievement)

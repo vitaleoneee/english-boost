@@ -1,7 +1,6 @@
-from django.core.exceptions import ObjectDoesNotExist
-from django.http import Http404
+import logging
+
 from django.utils import timezone
-from django.utils.translation import gettext_lazy as _
 
 from apps.progress.constants import (
     WORD_ACHIEVEMENTS,
@@ -12,38 +11,35 @@ from apps.progress.constants import (
 from apps.progress.models import Achievement, UserAchievement
 from redis_service import r
 
+logger = logging.getLogger(__name__)
+
 
 class AchievementChecker:
     def __init__(self, user):
         self.user = user
         self.new_achievements = []
 
-    def _check_achievement_existence(self, achievement_name):
-        try:
-            return Achievement.objects.get(name=achievement_name)
-        except ObjectDoesNotExist:
-            raise Http404(
-                _(
-                    "An error occurred while awarding the achievement. Please contact the developer through the website's homepage."
-                )
-            )
+    def _try_grant_achievement(self, code):
+        achievement = Achievement.objects.filter(code=code).first()
+        if achievement is None:
+            # A missing reward must not break the user's action
+            logger.warning("Achievement %r is missing in the database", code)
+            return
 
-    def _try_grant_achievement(self, name):
-        achievement = self._check_achievement_existence(name)
         if not UserAchievement.objects.filter(
             user=self.user, achievement=achievement
         ).exists():
             UserAchievement.objects.create(
                 user=self.user, achievement=achievement, is_seen=False
             )
-            self.new_achievements.append(name)
+            self.new_achievements.append(code)
 
     def check_word_count(self):
         words_count = self.user.words.count()
 
-        for threshold, name in WORD_ACHIEVEMENTS:
+        for threshold, code in WORD_ACHIEVEMENTS:
             if words_count >= threshold:
-                self._try_grant_achievement(name)
+                self._try_grant_achievement(code)
 
         return self.new_achievements
 
@@ -52,7 +48,7 @@ class AchievementChecker:
         count = int(r.get(key) or 0)
 
         if count >= 10:
-            self._try_grant_achievement(_("The Cleaner"))
+            self._try_grant_achievement("the-cleaner")
 
         return self.new_achievements
 
@@ -67,16 +63,16 @@ class AchievementChecker:
             r.set(last_date_key, str(date_today))
 
         day_count = int(r.get(counter_key) or 0)
-        for threshold, name in TIME_ACHIEVEMENTS:
+        for threshold, code in TIME_ACHIEVEMENTS:
             if day_count >= threshold:
-                self._try_grant_achievement(name)
+                self._try_grant_achievement(code)
 
         return self.new_achievements
 
     def check_night_achievement(self):
         hours = timezone.localtime().hour
         if 0 < hours < 5:
-            self._try_grant_achievement(_("Night Owl"))
+            self._try_grant_achievement("night-owl")
 
         return self.new_achievements
 
@@ -84,9 +80,9 @@ class AchievementChecker:
         srs_session_count = int(
             r.get(f"{self.user.username}:{self.user.id}:srs_session_counter") or 0
         )
-        for threshold, name in SRS_ACHIEVEMENTS:
+        for threshold, code in SRS_ACHIEVEMENTS:
             if srs_session_count >= threshold:
-                self._try_grant_achievement(name)
+                self._try_grant_achievement(code)
 
         return self.new_achievements
 
@@ -94,8 +90,8 @@ class AchievementChecker:
         srs_accuracy_counter = int(
             r.get(f"{self.user.username}:{self.user.id}:srs_accuracy_counter") or 0
         )
-        for threshold, name in FLAWLESS_SRS_ACHIEVEMENTS:
+        for threshold, code in FLAWLESS_SRS_ACHIEVEMENTS:
             if srs_accuracy_counter >= threshold:
-                self._try_grant_achievement(name)
+                self._try_grant_achievement(code)
 
         return self.new_achievements

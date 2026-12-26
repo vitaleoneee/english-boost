@@ -857,3 +857,51 @@ msgstr "Сохраните слово, перевод, темы и параме�
 
 msgid "Try changing your search or filters."
 msgstr "Измените поисковый запрос или фильтры."
+
+msgid "Learn 5 words"
+msgstr "Выучите 5 слов"
+
+msgid "Learn 10 words"
+msgstr "Выучите 10 слов"
+
+msgid "Learn 50 words"
+msgstr "Выучите 50 слов"
+
+msgid "Learn 100 words"
+msgstr "Выучите 100 слов"
+
+msgid "Learn 1000 words"
+msgstr "Выучите 1000 слов"
+
+msgid "Study for one day"
+msgstr "Занимайтесь один день"
+
+msgid "Study for 7 days in a row"
+msgstr "Занимайтесь 7 дней подряд"
+
+msgid "Study for 30 days in a row"
+msgstr "Занимайтесь 30 дней подряд"
+
+msgid "Study between 00:00 and 05:00"
+msgstr "Занимайтесь с 00:00 до 05:00"
+
+msgid "Complete your first review"
+msgstr "Сделайте первое повторение"
+
+msgid "Complete 10 reviews"
+msgstr "Сделайте 10 повторений"
+
+msgid "Complete 100 reviews"
+msgstr "Сделайте 100 повторений"
+
+msgid "Complete 5 reviews without mistakes"
+msgstr "Сделайте 5 повторений без ошибок"
+
+msgid "Complete 10 reviews without mistakes"
+msgstr "Сделайте 10 повторений без ошибок"
+
+msgid "Delete 10 words from your study list"
+msgstr "Удалите 10 слов из списка изучения"
+
+msgid "Code"
+msgstr "Код"

@@ -24,8 +24,8 @@
                                 <span class="achievement-card-icon">
                                     <i class="bi {{ ua.achievement.icon }}" aria-hidden="true"></i>
                                 </span>
-                                <h5 class="card-title">{{ ua.achievement.name }}</h5>
-                                <p class="card-text text-muted">{{ ua.achievement.description }}</p>
+                                <h5 class="card-title">{{ ua.achievement.title }}</h5>
+                                <p class="card-text text-muted">{{ ua.achievement.text }}</p>
                             </div>
                             <div class="card-footer text-center text-muted small">
                                 {% trans "Received:" %} {{ ua.awarded_at|date:"d.m.Y" }}
@@ -54,8 +54,8 @@
                                 <span class="achievement-card-icon achievement-card-icon-available">
                                     <i class="bi {{ a.icon }}" aria-hidden="true"></i>
                                 </span>
-                                <h5 class="card-title">{{ a.name }}</h5>
-                                <p class="card-text text-muted">{{ a.description }}</p>
+                                <h5 class="card-title">{{ a.title }}</h5>
+                                <p class="card-text text-muted">{{ a.text }}</p>
                             </div>
                         </div>
                     </div>
@@ -82,7 +82,7 @@
                                 <span class="achievement-card-icon achievement-card-icon-secret">
                                     <i class="bi bi-question-lg" aria-hidden="true"></i>
                                 </span>
-                                <h5 class="card-title">{{ sa.name }}</h5>
+                                <h5 class="card-title">{{ sa.title }}</h5>
                             </div>
                         </div>
                     </div>

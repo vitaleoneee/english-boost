@@ -8,7 +8,7 @@ from django.utils.translation import gettext_lazy as _
 from django_lifecycle import LifecycleModel
 
 from apps.dictionary.models import Word
-from .constants import SRS_LEARNED_THRESHOLD
+from .constants import ACHIEVEMENT_TEXTS, SRS_LEARNED_THRESHOLD
 
 
 class UserSRS(LifecycleModel):
@@ -96,6 +96,7 @@ class UserSRS(LifecycleModel):
 
 
 class Achievement(models.Model):
+    code = models.SlugField(max_length=50, unique=True, verbose_name=_("Code"))
     name = models.CharField(max_length=100, verbose_name=_("Name"))
     description = models.TextField(verbose_name=_("Description"))
     is_secret = models.BooleanField(default=False, verbose_name=_("Secret achievement"))
@@ -112,6 +113,16 @@ class Achievement(models.Model):
 
     def __str__(self):
         return self.name
+
+    @property
+    def title(self):
+        texts = ACHIEVEMENT_TEXTS.get(self.code)
+        return texts[0] if texts else self.name
+
+    @property
+    def text(self):
+        texts = ACHIEVEMENT_TEXTS.get(self.code)
+        return texts[1] if texts else self.description
 
 
 class UserAchievement(models.Model):

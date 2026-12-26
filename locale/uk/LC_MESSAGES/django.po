@@ -646,3 +646,51 @@ msgstr "Збережіть слово, переклад, теми та пара�
 
 msgid "Try changing your search or filters."
 msgstr "Змініть пошуковий запит або фільтри."
+
+msgid "Learn 5 words"
+msgstr "Вивчіть 5 слів"
+
+msgid "Learn 10 words"
+msgstr "Вивчіть 10 слів"
+
+msgid "Learn 50 words"
+msgstr "Вивчіть 50 слів"
+
+msgid "Learn 100 words"
+msgstr "Вивчіть 100 слів"
+
+msgid "Learn 1000 words"
+msgstr "Вивчіть 1000 слів"
+
+msgid "Study for one day"
+msgstr "Займайтеся один день"
+
+msgid "Study for 7 days in a row"
+msgstr "Займайтеся 7 днів поспіль"
+
+msgid "Study for 30 days in a row"
+msgstr "Займайтеся 30 днів поспіль"
+
+msgid "Study between 00:00 and 05:00"
+msgstr "Займайтеся з 00:00 до 05:00"
+
+msgid "Complete your first review"
+msgstr "Зробіть перше повторення"
+
+msgid "Complete 10 reviews"
+msgstr "Зробіть 10 повторень"
+
+msgid "Complete 100 reviews"
+msgstr "Зробіть 100 повторень"
+
+msgid "Complete 5 reviews without mistakes"
+msgstr "Зробіть 5 повторень без помилок"
+
+msgid "Complete 10 reviews without mistakes"
+msgstr "Зробіть 10 повторень без помилок"
+
+msgid "Delete 10 words from your study list"
+msgstr "Видаліть 10 слів зі списку вивчення"
+
+msgid "Code"
+msgstr "Код"
