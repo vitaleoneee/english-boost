@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-10 09:27+0300\n"
+"POT-Creation-Date: 2026-12-27 13:05+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -79,7 +79,8 @@ msgstr "Следующее слово"
 msgid "confidence translation"
 msgstr "уверенность"
 
-#: .\apps\core\templates\core\index.html:46 .\apps\dictionary\models.py:50
+#: .\apps\core\templates\core\index.html:46 .\apps\dictionary\admin.py:28
+#: .\apps\dictionary\models.py:82
 msgid "Words"
 msgstr "Слова"
 
@@ -101,7 +102,7 @@ msgstr "Всё работает как единый цикл"
 
 #: .\apps\core\templates\core\index.html:73
 #: .\apps\dictionary\templates\dictionary\dictionary_list.html:5
-#: .\templates\base.html:72
+#: .\templates\base.html:73
 msgid "Dictionary"
 msgstr "Словарь"
 
@@ -118,7 +119,7 @@ msgid "Open dictionary"
 msgstr "Открыть словарь"
 
 #: .\apps\core\templates\core\index.html:87
-#: .\apps\progress\templates\progress\srs.html:12
+#: .\apps\progress\templates\progress\srs.html:19
 msgid "Spaced repetition"
 msgstr "Интервальные повторения"
 
@@ -134,9 +135,9 @@ msgstr ""
 msgid "Review words"
 msgstr "Повторять слова"
 
-#: .\apps\core\templates\core\index.html:101 .\apps\progress\models.py:105
+#: .\apps\core\templates\core\index.html:101 .\apps\progress\models.py:112
 #: .\apps\progress\templates\progress\achievements.html:9
-#: .\templates\account\login.html:25 .\templates\base.html:77
+#: .\templates\account\login.html:25 .\templates\base.html:78
 msgid "Achievements"
 msgstr "Достижения"
 
@@ -186,63 +187,168 @@ msgstr "Форма не может быть отправлена. Повтори
 msgid "Form sent successfully!"
 msgstr "Форма успешно отправлена!"
 
-#: .\apps\dictionary\admin.py:51
+#: .\apps\dictionary\admin.py:48 .\apps\dictionary\models.py:26
+#: .\apps\dictionary\models.py:43 .\apps\dictionary\tables\dictionary.py:50
+msgid "Topics"
+msgstr "Темы"
+
+#: .\apps\dictionary\admin.py:74
 msgid "Test words"
 msgstr "Тестовые слова"
 
-#: .\apps\dictionary\admin.py:52
+#: .\apps\dictionary\admin.py:75
 msgid "Words generated from the admin panel."
 msgstr "Слова, созданные из админ-панели."
 
-#: .\apps\dictionary\admin.py:71
+#: .\apps\dictionary\admin.py:96
 #, python-format
 msgid "Created test words: %(count)s"
 msgstr "Создано тестовых слов: %(count)s"
 
-#: .\apps\dictionary\models.py:8 .\apps\progress\models.py:99
-msgid "Name"
-msgstr "Название"
-
-#: .\apps\dictionary\models.py:9 .\apps\progress\models.py:100
-msgid "Description"
-msgstr "Описание"
-
-#: .\apps\dictionary\models.py:14 .\apps\dictionary\models.py:29
-msgid "Category"
-msgstr "Категория"
-
-#: .\apps\dictionary\models.py:15
-msgid "Categories"
-msgstr "Категории"
-
-#: .\apps\dictionary\models.py:25 .\apps\dictionary\tables\dictionary.py:107
-#: .\apps\dictionary\templates\dictionary\dictionary_list.html:82
+#: .\apps\dictionary\choices.py:6 .\apps\dictionary\tables\dictionary.py:128
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:83
 msgid "Learned"
 msgstr "Изучено"
 
-#: .\apps\dictionary\models.py:26 .\apps\dictionary\tables\dictionary.py:110
-#: .\apps\dictionary\templates\dictionary\dictionary_list.html:75
+#: .\apps\dictionary\choices.py:7 .\apps\dictionary\tables\dictionary.py:131
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:76
 msgid "In progress"
 msgstr "В процессе"
 
-#: .\apps\dictionary\models.py:31 .\apps\dictionary\tables\dictionary.py:35
+#: .\apps\dictionary\choices.py:11
+msgid "Noun"
+msgstr "Существительное"
+
+#: .\apps\dictionary\choices.py:12
+msgid "Verb"
+msgstr "Глагол"
+
+#: .\apps\dictionary\choices.py:13
+msgid "Adjective"
+msgstr "Прилагательное"
+
+#: .\apps\dictionary\choices.py:14
+msgid "Adverb"
+msgstr "Наречие"
+
+#: .\apps\dictionary\choices.py:15
+msgid "Pronoun"
+msgstr "Местоимение"
+
+#: .\apps\dictionary\choices.py:16
+msgid "Preposition"
+msgstr "Предлог"
+
+#: .\apps\dictionary\choices.py:17
+msgid "Conjunction"
+msgstr "Союз"
+
+#: .\apps\dictionary\choices.py:18
+msgid "Determiner"
+msgstr "Определитель"
+
+#: .\apps\dictionary\choices.py:19
+msgid "Interjection"
+msgstr "Междометие"
+
+#: .\apps\dictionary\choices.py:20
+msgid "Numeral"
+msgstr "Числительное"
+
+#: .\apps\dictionary\choices.py:21
+msgid "Phrase"
+msgstr "Фраза"
+
+#: .\apps\dictionary\choices.py:22
+msgid "Other"
+msgstr "Другое"
+
+#: .\apps\dictionary\choices.py:35
+msgid "Neutral"
+msgstr "Нейтральный"
+
+#: .\apps\dictionary\choices.py:36
+msgid "Formal"
+msgstr "Формальный"
+
+#: .\apps\dictionary\choices.py:37
+msgid "Informal"
+msgstr "Неформальный"
+
+#: .\apps\dictionary\choices.py:38
+msgid "Slang"
+msgstr "Сленг"
+
+#: .\apps\dictionary\choices.py:39
+msgid "Technical"
+msgstr "Технический"
+
+#: .\apps\dictionary\choices.py:40
+msgid "Literary"
+msgstr "Литературный"
+
+#: .\apps\dictionary\choices.py:41
+msgid "Old-fashioned"
+msgstr "Устаревший"
+
+#: .\apps\dictionary\forms.py:17
+msgid "Required"
+msgstr "Обязательно"
+
+#: .\apps\dictionary\models.py:16 .\apps\progress\models.py:99
+msgid "Code"
+msgstr "Код"
+
+#: .\apps\dictionary\models.py:17 .\apps\progress\models.py:100
+msgid "Name"
+msgstr "Название"
+
+#: .\apps\dictionary\models.py:18 .\apps\progress\models.py:101
+msgid "Description"
+msgstr "Описание"
+
+#: .\apps\dictionary\models.py:19
+msgid "Active"
+msgstr "Активна"
+
+#: .\apps\dictionary\models.py:20
+msgid "System topic"
+msgstr "Системная тема"
+
+#: .\apps\dictionary\models.py:25
+msgid "Topic"
+msgstr "Тема"
+
+#: .\apps\dictionary\models.py:45 .\apps\dictionary\tables\dictionary.py:35
 msgid "English word"
 msgstr "Слово на английском"
 
-#: .\apps\dictionary\models.py:32
+#: .\apps\dictionary\models.py:46
 msgid "Russian word"
 msgstr "Слово на русском"
 
-#: .\apps\dictionary\models.py:38 .\apps\dictionary\tables\dictionary.py:60
+#: .\apps\dictionary\models.py:51
+msgid "Part of speech"
+msgstr "Часть речи"
+
+#: .\apps\dictionary\models.py:57
+msgid "Language level"
+msgstr "Уровень языка"
+
+#: .\apps\dictionary\models.py:63
+msgid "Usage register"
+msgstr "Стиль употребления"
+
+#: .\apps\dictionary\models.py:70 .\apps\dictionary\tables\dictionary.py:69
 msgid "Status"
 msgstr "Статус"
 
-#: .\apps\dictionary\models.py:44 .\apps\progress\models.py:113
+#: .\apps\dictionary\models.py:76 .\apps\progress\models.py:130
 msgid "User"
 msgstr "Пользователь"
 
-#: .\apps\dictionary\models.py:49
-#: .\apps\progress\templates\progress\srs.html:75
+#: .\apps\dictionary\models.py:81
+#: .\apps\progress\templates\progress\partials\srs_content.html:59
 msgid "Word"
 msgstr "Слово"
 
@@ -250,10 +356,16 @@ msgstr "Слово"
 msgid "Translation"
 msgstr "Перевод"
 
-#: .\apps\dictionary\tables\dictionary.py:50
-#: .\apps\dictionary\templates\dictionary\partials\dictionary_table.html:33
+#: .\apps\dictionary\tables\dictionary.py:59
+#: .\apps\dictionary\templates\dictionary\partials\dictionary_table.html:49
 msgid "Pronunciation"
 msgstr "Произношение"
+
+#: .\apps\dictionary\tables\dictionary.py:112
+#: .\apps\progress\templates\progress\partials\srs_content.html:67
+#: .\apps\progress\templates\progress\partials\srs_content.html:68
+msgid "Play pronunciation"
+msgstr "Прослушать произношение"
 
 #: .\apps\dictionary\templates\dictionary\dictionary_list.html:19
 #: .\apps\dictionary\templates\dictionary\new_dictionary_word.html:10
@@ -269,25 +381,46 @@ msgstr "Ваш словарь"
 msgid "Delete selected"
 msgstr "Удалить выбранные"
 
-#: .\apps\dictionary\templates\dictionary\dictionary_list.html:47
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:48
 msgid "Search by word or translation"
 msgstr "Поиск по слову или переводу"
 
-#: .\apps\dictionary\templates\dictionary\dictionary_list.html:57
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:58
 msgid "Searching"
 msgstr "Поиск"
 
-#: .\apps\dictionary\templates\dictionary\dictionary_list.html:68
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:69
 msgid "All"
-msgstr ""
+msgstr "Все"
+
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:99
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:102
+msgid "All topics"
+msgstr "Все темы"
+
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:100
+msgid "Selected"
+msgstr "Выбрано"
+
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:124
+msgid "All parts of speech"
+msgstr "Все части речи"
+
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:135
+msgid "All levels"
+msgstr "Все уровни"
+
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:146
+msgid "All usage registers"
+msgstr "Все стили употребления"
 
 #: .\apps\dictionary\templates\dictionary\new_dictionary_word.html:11
 msgid "Add a new word to the dictionary"
 msgstr "Добавить новое слово в словарь"
 
 #: .\apps\dictionary\templates\dictionary\new_dictionary_word.html:22
-msgid "Save the word, translation, category, and learning status."
-msgstr "Сохраните слово, перевод, категорию и статус изучения."
+msgid "Save the word, translation, topics, and learning details."
+msgstr "Сохраните слово, перевод, темы и параметры изучения."
 
 #: .\apps\dictionary\templates\dictionary\new_dictionary_word.html:33
 msgid "Back"
@@ -297,129 +430,254 @@ msgstr "Назад"
 msgid "Add"
 msgstr "Добавить"
 
-#: .\apps\dictionary\templates\dictionary\partials\dictionary_table.html:25
+#: .\apps\dictionary\templates\dictionary\partials\dictionary_table.html:27
 msgid "Translation:"
 msgstr "Перевод:"
 
-#: .\apps\dictionary\templates\dictionary\partials\dictionary_table.html:48
-msgid "Nothing found"
-msgstr "Ничего не найдено"
+#: .\apps\dictionary\templates\dictionary\partials\dictionary_table.html:62
+#: .\apps\progress\templates\progress\partials\srs_content.html:99
+msgid "Table navigation"
+msgstr "Навигация по таблице"
 
-#: .\apps\dictionary\templates\dictionary\partials\dictionary_table.html:51
-msgid "No words yet"
-msgstr "Пока нет слов"
-
-#: .\apps\dictionary\templates\dictionary\partials\dictionary_table.html:52
-msgid "Add your first word and it will appear here."
-msgstr ""
-
+#: .\apps\dictionary\templates\dictionary\partials\dictionary_table.html:68
 #: .\apps\dictionary\templates\django_tables2\dictionary_bootstrap5.html:8
+#: .\apps\progress\templates\progress\partials\srs_content.html:105
 msgid "Previous page"
-msgstr ""
+msgstr "Предыдущая страница"
 
+#: .\apps\dictionary\templates\dictionary\partials\dictionary_table.html:85
 #: .\apps\dictionary\templates\django_tables2\dictionary_bootstrap5.html:18
+#: .\apps\progress\templates\progress\partials\srs_content.html:117
 msgid "Next page"
 msgstr "Следующая страница"
 
-#: .\apps\dictionary\views.py:99
+#: .\apps\dictionary\templates\dictionary\partials\dictionary_table.html:96
+msgid "Nothing found"
+msgstr "Ничего не найдено"
+
+#: .\apps\dictionary\templates\dictionary\partials\dictionary_table.html:97
+msgid "Try changing your search or filters."
+msgstr "Измените поисковый запрос или фильтры."
+
+#: .\apps\dictionary\templates\dictionary\partials\dictionary_table.html:99
+msgid "No words yet"
+msgstr "Пока нет слов"
+
+#: .\apps\dictionary\templates\dictionary\partials\dictionary_table.html:100
+msgid "Add your first word and it will appear here."
+msgstr "Добавьте первое слово, и оно появится здесь."
+
+#: .\apps\dictionary\topic_catalog.py:6
+msgid "Everyday life"
+msgstr "Повседневная жизнь"
+
+#: .\apps\dictionary\topic_catalog.py:11
+msgid "Home"
+msgstr "Дом"
+
+#: .\apps\dictionary\topic_catalog.py:16
+msgid "Food"
+msgstr "Еда"
+
+#: .\apps\dictionary\topic_catalog.py:21
+msgid "Work"
+msgstr "Работа"
+
+#: .\apps\dictionary\topic_catalog.py:26
+msgid "Education"
+msgstr "Образование"
+
+#: .\apps\dictionary\topic_catalog.py:31
+msgid "Travel"
+msgstr "Путешествия"
+
+#: .\apps\dictionary\topic_catalog.py:36
+msgid "Health"
+msgstr "Здоровье"
+
+#: .\apps\dictionary\topic_catalog.py:41
+msgid "Shopping"
+msgstr "Покупки"
+
+#: .\apps\dictionary\topic_catalog.py:46
+msgid "Communication"
+msgstr "Общение"
+
+#: .\apps\dictionary\topic_catalog.py:51
+msgid "Relationships"
+msgstr "Отношения"
+
+#: .\apps\dictionary\topic_catalog.py:56
+msgid "Technology"
+msgstr "Технологии"
+
+#: .\apps\dictionary\topic_catalog.py:61
+msgid "Nature"
+msgstr "Природа"
+
+#: .\apps\dictionary\topic_catalog.py:66
+msgid "Emotions"
+msgstr "Эмоции"
+
+#: .\apps\dictionary\topic_catalog.py:71
+msgid "Hobbies"
+msgstr "Хобби"
+
+#: .\apps\dictionary\topic_catalog.py:76
+msgid "Culture"
+msgstr "Культура"
+
+#: .\apps\dictionary\views.py:143
 msgid "A word with this English and Russian translation already exists."
 msgstr "Слово с таким английским и русским переводом уже существует."
 
-#: .\apps\dictionary\views.py:105
+#: .\apps\dictionary\views.py:151
 msgid "Added a new word"
 msgstr "Добавлено новое слово"
 
-#: .\apps\dictionary\views.py:138
+#: .\apps\dictionary\views.py:184
 #, python-format
 msgid "Deleted words: %(count)s"
 msgstr "Удалено слов: %(count)s"
 
-#: .\apps\dictionary\views.py:141
+#: .\apps\dictionary\views.py:187
 msgid "You have not selected any words."
 msgstr "Вы не выбрали ни одного слова."
 
-#: .\apps\progress\achievements.py:27
-msgid ""
-"An error occurred while awarding the achievement. Please contact the "
-"developer through the website's homepage."
-msgstr ""
-"Произошла ошибка при выдаче достижения. Пожалуйста, свяжитесь с "
-"разработчиком через главную страницу сайта."
-
-#: .\apps\progress\achievements.py:55
-msgid "The Cleaner"
-msgstr "Очиститель"
-
-#: .\apps\progress\achievements.py:79
-msgid "Night Owl"
-msgstr "Ночной совёнок"
-
-#: .\apps\progress\constants.py:8
+#: .\apps\progress\constants.py:35
 msgid "Beginner"
 msgstr "Начинающий"
 
-#: .\apps\progress\constants.py:9
+#: .\apps\progress\constants.py:36
+msgid "Learn 5 words"
+msgstr "Выучите 5 слов"
+
+#: .\apps\progress\constants.py:39
 msgid "First Ten"
 msgstr "Первый десяток"
 
-#: .\apps\progress\constants.py:10
+#: .\apps\progress\constants.py:40
+msgid "Learn 10 words"
+msgstr "Выучите 10 слов"
+
+#: .\apps\progress\constants.py:43
 msgid "Vocabulary Builder"
 msgstr "Словарный строитель"
 
-#: .\apps\progress\constants.py:11
+#: .\apps\progress\constants.py:44
+msgid "Learn 50 words"
+msgstr "Выучите 50 слов"
+
+#: .\apps\progress\constants.py:47
 msgid "Vocabulary Master"
 msgstr "Лексический мастер"
 
-#: .\apps\progress\constants.py:12
+#: .\apps\progress\constants.py:48
+msgid "Learn 100 words"
+msgstr "Выучите 100 слов"
+
+#: .\apps\progress\constants.py:51
 msgid "One Thousand Words"
 msgstr "Тысяча слов"
 
-#: .\apps\progress\constants.py:16
+#: .\apps\progress\constants.py:52
+msgid "Learn 1000 words"
+msgstr "Выучите 1000 слов"
+
+#: .\apps\progress\constants.py:55
 msgid "First Day"
 msgstr "Первый день"
 
-#: .\apps\progress\constants.py:17
+#: .\apps\progress\constants.py:56
+msgid "Study for one day"
+msgstr "Занимайтесь один день"
+
+#: .\apps\progress\constants.py:59
 msgid "Disciplined Learner"
 msgstr "Ученик дисциплины"
 
-#: .\apps\progress\constants.py:18
+#: .\apps\progress\constants.py:60
+msgid "Study for 7 days in a row"
+msgstr "Занимайтесь 7 дней подряд"
+
+#: .\apps\progress\constants.py:63
 msgid "Like Clockwork"
 msgstr "Ты как часы"
 
-#: .\apps\progress\constants.py:22
+#: .\apps\progress\constants.py:64
+msgid "Study for 30 days in a row"
+msgstr "Занимайтесь 30 дней подряд"
+
+#: .\apps\progress\constants.py:67
+msgid "Night Owl"
+msgstr "Ночной совёнок"
+
+#: .\apps\progress\constants.py:68
+msgid "Study between 00:00 and 05:00"
+msgstr "Занимайтесь с 00:00 до 05:00"
+
+#: .\apps\progress\constants.py:71
 msgid "First Review"
 msgstr "Первое повторение"
 
-#: .\apps\progress\constants.py:23
+#: .\apps\progress\constants.py:72
+msgid "Complete your first review"
+msgstr "Сделайте первое повторение"
+
+#: .\apps\progress\constants.py:75
 msgid "Power of Repetition"
 msgstr "Сила повторения"
 
-#: .\apps\progress\constants.py:24
+#: .\apps\progress\constants.py:76
+msgid "Complete 10 reviews"
+msgstr "Сделайте 10 повторений"
+
+#: .\apps\progress\constants.py:79
 msgid "Memory Champion"
 msgstr "Чемпион памяти"
 
-#: .\apps\progress\constants.py:28
+#: .\apps\progress\constants.py:80
+msgid "Complete 100 reviews"
+msgstr "Сделайте 100 повторений"
+
+#: .\apps\progress\constants.py:83
 msgid "Iron Focus"
 msgstr "Железная концентрация"
 
-#: .\apps\progress\constants.py:29
+#: .\apps\progress\constants.py:84
+msgid "Complete 5 reviews without mistakes"
+msgstr "Сделайте 5 повторений без ошибок"
+
+#: .\apps\progress\constants.py:87
 msgid "Perfect Session"
 msgstr "Безупречная сессия"
 
-#: .\apps\progress\constants.py:37
+#: .\apps\progress\constants.py:88
+msgid "Complete 10 reviews without mistakes"
+msgstr "Сделайте 10 повторений без ошибок"
+
+#: .\apps\progress\constants.py:91
+msgid "The Cleaner"
+msgstr "Очиститель"
+
+#: .\apps\progress\constants.py:92
+msgid "Delete 10 words from your study list"
+msgstr "Удалите 10 слов из списка изучения"
+
+#: .\apps\progress\constants.py:101
 msgid "This word is not yet available for review."
 msgstr "Это слово пока недоступно для проверки."
 
-#: .\apps\progress\constants.py:38
+#: .\apps\progress\constants.py:102
 msgid "Correct! The interval has been increased."
 msgstr "Верно! Интервал был увеличен."
 
-#: .\apps\progress\constants.py:39
+#: .\apps\progress\constants.py:103
 #, python-brace-format
 msgid "You have learned the word — {}!"
 msgstr "Вы изучили новое слово — {}!"
 
-#: .\apps\progress\constants.py:40
+#: .\apps\progress\constants.py:104
 #, python-brace-format
 msgid "Incorrect. The word \"{}\" has been reset."
 msgstr "Неверно. Слово «{}» начато заново."
@@ -452,27 +710,35 @@ msgstr "SRS объект"
 msgid "SRS objects"
 msgstr "SRS объекты"
 
-#: .\apps\progress\models.py:101
+#: .\apps\progress\models.py:102
 msgid "Secret achievement"
 msgstr "Секретность достижения"
 
-#: .\apps\progress\models.py:104 .\apps\progress\models.py:116
+#: .\apps\progress\models.py:106
+msgid "Icon"
+msgstr "Значок"
+
+#: .\apps\progress\models.py:107
+msgid "Bootstrap Icons class, for example: bi-book-fill"
+msgstr "Класс Bootstrap Icons, например: bi-book-fill"
+
+#: .\apps\progress\models.py:111 .\apps\progress\models.py:133
 msgid "Achievement"
 msgstr "Достижение"
 
-#: .\apps\progress\models.py:119
+#: .\apps\progress\models.py:136
 msgid "Award date and time"
 msgstr "Дата и время получения"
 
-#: .\apps\progress\models.py:124
+#: .\apps\progress\models.py:141
 msgid "User achievement"
 msgstr "Достижение пользователя"
 
-#: .\apps\progress\models.py:125
+#: .\apps\progress\models.py:142
 msgid "User achievements"
 msgstr "Достижения пользователя"
 
-#: .\apps\progress\services\srs_handlers.py:38
+#: .\apps\progress\services\srs_handlers.py:46
 msgid "Incorrect form"
 msgstr "Некорректная форма"
 
@@ -492,82 +758,77 @@ msgstr "У вас пока нет достижений"
 msgid "Available achievements"
 msgstr "Доступные достижения"
 
-#: .\apps\progress\templates\progress\achievements.html:64
+#: .\apps\progress\templates\progress\achievements.html:67
 msgid "All available achievements are unlocked"
 msgstr "Все доступные достижения открыты"
 
-#: .\apps\progress\templates\progress\achievements.html:65
+#: .\apps\progress\templates\progress\achievements.html:68
 msgid "New goals will appear here when more achievements are added."
 msgstr "Новые цели появятся здесь, когда будут добавлены новые достижения."
 
-#: .\apps\progress\templates\progress\achievements.html:71
+#: .\apps\progress\templates\progress\achievements.html:74
 msgid "Secret achievements"
 msgstr "Секретные достижения"
 
-#: .\apps\progress\templates\progress\achievements.html:91
+#: .\apps\progress\templates\progress\achievements.html:94
 msgid "No secret achievements left"
 msgstr "Секретных достижений не осталось"
 
-#: .\apps\progress\templates\progress\achievements.html:92
+#: .\apps\progress\templates\progress\achievements.html:95
 msgid "Every hidden challenge has already been revealed or completed."
 msgstr "Все скрытые испытания уже раскрыты или выполнены."
+
+#: .\apps\progress\templates\progress\partials\srs_content.html:5
+msgid "Review queue"
+msgstr "Очередь повторения"
+
+#: .\apps\progress\templates\progress\partials\srs_content.html:6
+msgid "Words to study"
+msgstr "Слова для изучения"
+
+#: .\apps\progress\templates\progress\partials\srs_content.html:8
+msgid "SRS statistics"
+msgstr "Статистика SRS"
+
+#: .\apps\progress\templates\progress\partials\srs_content.html:11
+#: .\apps\progress\templates\progress\partials\srs_content.html:29
+msgid "Ready now"
+msgstr "Доступно сейчас"
+
+#: .\apps\progress\templates\progress\partials\srs_content.html:15
+msgid "Waiting"
+msgstr "Ожидают"
+
+#: .\apps\progress\templates\progress\partials\srs_content.html:19
+msgid "Total"
+msgstr "Всего"
+
+#: .\apps\progress\templates\progress\partials\srs_content.html:28
+msgid "Available in:"
+msgstr "Будет доступно через:"
+
+#: .\apps\progress\templates\progress\partials\srs_content.html:81
+msgid "Check"
+msgstr "Проверить"
+
+#: .\apps\progress\templates\progress\partials\srs_content.html:92
+msgid "No words to review"
+msgstr "Нет слов для повторения"
+
+#: .\apps\progress\templates\progress\partials\srs_content.html:93
+msgid "Add words to your dictionary to start a new review queue."
+msgstr "Добавьте слова в словарь, чтобы начать новую очередь повторения."
 
 #: .\apps\progress\templates\progress\srs.html:5
 msgid "Progress"
 msgstr "Прогресс"
 
-#: .\apps\progress\templates\progress\srs.html:15
+#: .\apps\progress\templates\progress\srs.html:22
 msgid "Review words at the right moment, before they fade from memory."
 msgstr "Повторяйте слова в нужный момент, пока они не исчезли из памяти."
 
-#: .\apps\progress\templates\progress\srs.html:24
-msgid "Review queue"
-msgstr "Очередь повторения"
-
-#: .\apps\progress\templates\progress\srs.html:25
-msgid "Words to study"
-msgstr "Слова для изучения"
-
-#: .\apps\progress\templates\progress\srs.html:27
-msgid "SRS statistics"
-msgstr "Статистика SRS"
-
-#: .\apps\progress\templates\progress\srs.html:30
-#: .\apps\progress\templates\progress\srs.html:49
-msgid "Ready now"
-msgstr "Доступно сейчас"
-
-#: .\apps\progress\templates\progress\srs.html:34
-msgid "Waiting"
-msgstr "Ожидают"
-
-#: .\apps\progress\templates\progress\srs.html:38
-msgid "Total"
-msgstr "Всего"
-
-#: .\apps\progress\templates\progress\srs.html:48
-msgid "Available in:"
-msgstr "Будет доступно через:"
-
-#: .\apps\progress\templates\progress\srs.html:84
-#: .\apps\progress\templates\progress\srs.html:85
-msgid "Play pronunciation"
-msgstr "Прослушать произношение"
-
-#: .\apps\progress\templates\progress\srs.html:103
-msgid "Check"
-msgstr "Проверить"
-
-#: .\apps\progress\templates\progress\srs.html:114
-msgid "No words to review"
-msgstr "Нет слов для повторения"
-
-#: .\apps\progress\templates\progress\srs.html:115
-msgid "Add words to your dictionary to start a new review queue."
-msgstr "Добавьте слова в словарь, чтобы начать новую очередь повторения."
-
 #: .\templates\account\login.html:7 .\templates\account\login.html:32
-#: .\templates\account\login.html:61 .\templates\base.html:92
+#: .\templates\account\login.html:61 .\templates\base.html:90
 msgid "Log in"
 msgstr "Войти"
 
@@ -726,33 +987,37 @@ msgstr "Уже есть аккаунт?"
 msgid "Register"
 msgstr "Зарегистрироваться"
 
-#: .\templates\base.html:66
+#: .\templates\base.html:67
 msgid "Main"
 msgstr "Главная"
 
-#: .\templates\base.html:81
+#: .\templates\base.html:82
 msgid "SRS"
 msgstr "SRS"
 
-#: .\templates\base.html:93
+#: .\templates\base.html:91
 msgid "or"
 msgstr "или"
 
-#: .\templates\base.html:95
+#: .\templates\base.html:93
 msgid "Sign in"
 msgstr "Зарегистрироваться"
 
-#: .\templates\base.html:97
+#: .\templates\base.html:95
 msgid "Welcome"
 msgstr "Добро пожаловать"
 
-#: .\templates\base.html:100
+#: .\templates\base.html:98
 msgid "Exit"
 msgstr "Выйти"
 
-#: .\templates\base.html:114
+#: .\templates\base.html:104
+msgid "Change language"
+msgstr "Сменить язык"
+
+#: .\templates\base.html:128
 msgid "Copyright 2026 &copy; Made by vitalion"
-msgstr ""
+msgstr "Copyright 2026 &copy; Разработал vitalion"
 
 #: .\templates\includes\toast_achievement_message.html:7
 msgid "New achievement:"
@@ -765,143 +1030,18 @@ msgstr "Новое достижение:"
 msgid "Close"
 msgstr "Закрыть"
 
-msgid "Usage register"
-msgstr "Стиль употребления"
+#~ msgid "Category"
+#~ msgstr "Категория"
 
-msgid "Topics"
-msgstr "Темы"
+#~ msgid "Categories"
+#~ msgstr "Категории"
 
-msgid "Part of speech"
-msgstr "Часть речи"
+#~ msgid "Save the word, translation, category, and learning status."
+#~ msgstr "Сохраните слово, перевод, категорию и статус изучения."
 
-msgid "Language level"
-msgstr "Уровень языка"
-
-msgid "Required"
-msgstr "Обязательно"
-
-msgid "All usage registers"
-msgstr "Все стили употребления"
-
-msgid "All topics"
-msgstr "Все темы"
-
-msgid "Selected"
-msgstr "Выбрано"
-
-msgid "All parts of speech"
-msgstr "Все части речи"
-
-msgid "All levels"
-msgstr "Все уровни"
-
-msgid "Noun"
-msgstr "Существительное"
-
-msgid "Verb"
-msgstr "Глагол"
-
-msgid "Adjective"
-msgstr "Прилагательное"
-
-msgid "Adverb"
-msgstr "Наречие"
-
-msgid "Pronoun"
-msgstr "Местоимение"
-
-msgid "Preposition"
-msgstr "Предлог"
-
-msgid "Conjunction"
-msgstr "Союз"
-
-msgid "Determiner"
-msgstr "Определитель"
-
-msgid "Interjection"
-msgstr "Междометие"
-
-msgid "Numeral"
-msgstr "Числительное"
-
-msgid "Phrase"
-msgstr "Фраза"
-
-msgid "Other"
-msgstr "Другое"
-
-msgid "Neutral"
-msgstr "Нейтральный"
-
-msgid "Formal"
-msgstr "Формальный"
-
-msgid "Informal"
-msgstr "Неформальный"
-
-msgid "Slang"
-msgstr "Сленг"
-
-msgid "Technical"
-msgstr "Технический"
-
-msgid "Literary"
-msgstr "Литературный"
-
-msgid "Old-fashioned"
-msgstr "Устаревший"
-
-msgid "Save the word, translation, topics, and learning details."
-msgstr "Сохраните слово, перевод, темы и параметры изучения."
-
-msgid "Try changing your search or filters."
-msgstr "Измените поисковый запрос или фильтры."
-
-msgid "Learn 5 words"
-msgstr "Выучите 5 слов"
-
-msgid "Learn 10 words"
-msgstr "Выучите 10 слов"
-
-msgid "Learn 50 words"
-msgstr "Выучите 50 слов"
-
-msgid "Learn 100 words"
-msgstr "Выучите 100 слов"
-
-msgid "Learn 1000 words"
-msgstr "Выучите 1000 слов"
-
-msgid "Study for one day"
-msgstr "Занимайтесь один день"
-
-msgid "Study for 7 days in a row"
-msgstr "Занимайтесь 7 дней подряд"
-
-msgid "Study for 30 days in a row"
-msgstr "Занимайтесь 30 дней подряд"
-
-msgid "Study between 00:00 and 05:00"
-msgstr "Занимайтесь с 00:00 до 05:00"
-
-msgid "Complete your first review"
-msgstr "Сделайте первое повторение"
-
-msgid "Complete 10 reviews"
-msgstr "Сделайте 10 повторений"
-
-msgid "Complete 100 reviews"
-msgstr "Сделайте 100 повторений"
-
-msgid "Complete 5 reviews without mistakes"
-msgstr "Сделайте 5 повторений без ошибок"
-
-msgid "Complete 10 reviews without mistakes"
-msgstr "Сделайте 10 повторений без ошибок"
-
-msgid "Delete 10 words from your study list"
-msgstr "Удалите 10 слов из списка изучения"
-
-msgid "Code"
-msgstr "Код"
+#~ msgid ""
+#~ "An error occurred while awarding the achievement. Please contact the "
+#~ "developer through the website's homepage."
+#~ msgstr ""
+#~ "Произошла ошибка при выдаче достижения. Пожалуйста, свяжитесь с "
+#~ "разработчиком через главную страницу сайта."

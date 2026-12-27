@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-11 21:48+0300\n"
+"POT-Creation-Date: 2026-12-27 13:05+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -20,677 +20,1030 @@ msgstr ""
 "100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || "
 "(n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
 
+#: .\apps\core\forms.py:8 .\apps\core\templates\core\index.html:132
 msgid "Full name"
 msgstr "Повне ім’я"
 
+#: .\apps\core\forms.py:27 .\apps\core\templates\core\index.html:140
 msgid "Message"
 msgstr "Повідомлення"
 
+#: .\apps\core\templates\admin\dictionary\word\change_list.html:9
 msgid "Create 10 test words"
 msgstr "Створити 10 тестових слів"
 
+#: .\apps\core\templates\core\index.html:5
 msgid "Welcome!"
 msgstr "Ласкаво просимо!"
 
+#: .\apps\core\templates\core\index.html:13
 msgid "Personal English trainer"
 msgstr "Персональний тренажер англійської"
 
+#: .\apps\core\templates\core\index.html:14
 msgid "English BOOST"
 msgstr "English BOOST"
 
+#: .\apps\core\templates\core\index.html:16
 msgid ""
 "Build your vocabulary, review words at the right moment, and keep learning "
 "visible with achievements."
-msgstr "Розширюйте словниковий запас, повторюйте слова в потрібний момент і відстежуйте навчання за допомогою досягнень."
+msgstr ""
+"Розширюйте словниковий запас, повторюйте слова в потрібний момент і "
+"відстежуйте навчання за допомогою досягнень."
 
+#: .\apps\core\templates\core\index.html:21
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:34
+#: .\apps\dictionary\templates\dictionary\new_dictionary_word.html:4
+#: .\apps\dictionary\templates\dictionary\new_dictionary_word.html:21
 msgid "Add word"
 msgstr "Додати слово"
 
+#: .\apps\core\templates\core\index.html:25
 msgid "Start review"
 msgstr "Почати повторення"
 
+#: .\apps\core\templates\core\index.html:30
 msgid "Learning flow preview"
 msgstr "Огляд процесу навчання"
 
+#: .\apps\core\templates\core\index.html:32
 msgid "Today"
 msgstr "Сьогодні"
 
+#: .\apps\core\templates\core\index.html:36
 msgid "Next word"
 msgstr "Наступне слово"
 
+#: .\apps\core\templates\core\index.html:38
 msgid "confidence translation"
 msgstr "впевненість"
 
+#: .\apps\core\templates\core\index.html:46 .\apps\dictionary\admin.py:28
+#: .\apps\dictionary\models.py:82
 msgid "Words"
 msgstr "Слова"
 
+#: .\apps\core\templates\core\index.html:50
 msgid "Ready"
 msgstr "Готові"
 
+#: .\apps\core\templates\core\index.html:54
 msgid "Awards"
 msgstr "Нагороди"
 
+#: .\apps\core\templates\core\index.html:65
 msgid "Learning system"
 msgstr "Система навчання"
 
+#: .\apps\core\templates\core\index.html:66
 msgid "Everything works as one loop"
 msgstr "Усе працює як єдиний цикл"
 
+#: .\apps\core\templates\core\index.html:73
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:5
+#: .\templates\base.html:73
 msgid "Dictionary"
 msgstr "Словник"
 
+#: .\apps\core\templates\core\index.html:75
 msgid ""
 "Add words, keep translations close, and play pronunciation without leaving "
 "your vocabulary list."
-msgstr "Додавайте слова, тримайте переклади поруч і слухайте вимову, не залишаючи свій словник."
+msgstr ""
+"Додавайте слова, тримайте переклади поруч і слухайте вимову, не залишаючи "
+"свій словник."
 
+#: .\apps\core\templates\core\index.html:78
 msgid "Open dictionary"
 msgstr "Відкрити словник"
 
+#: .\apps\core\templates\core\index.html:87
+#: .\apps\progress\templates\progress\srs.html:19
 msgid "Spaced repetition"
 msgstr "Інтервальне повторення"
 
+#: .\apps\core\templates\core\index.html:89
 msgid ""
 "Review only the words that are ready now and let the intervals grow with "
 "your memory."
-msgstr "Повторюйте лише слова, які вже готові, а інтервали зростатимуть разом із вашою пам’яттю."
+msgstr ""
+"Повторюйте лише слова, які вже готові, а інтервали зростатимуть разом із "
+"вашою пам’яттю."
 
+#: .\apps\core\templates\core\index.html:92
 msgid "Review words"
 msgstr "Повторювати слова"
 
+#: .\apps\core\templates\core\index.html:101 .\apps\progress\models.py:112
+#: .\apps\progress\templates\progress\achievements.html:9
+#: .\templates\account\login.html:25 .\templates\base.html:78
 msgid "Achievements"
 msgstr "Досягнення"
 
+#: .\apps\core\templates\core\index.html:103
 msgid ""
 "See milestones, streak goals, hidden challenges, and the progress you have "
 "already earned."
-msgstr "Переглядайте етапи, цілі серій, приховані випробування та вже здобутий прогрес."
+msgstr ""
+"Переглядайте етапи, цілі серій, приховані випробування та вже здобутий "
+"прогрес."
 
+#: .\apps\core\templates\core\index.html:106
 msgid "View achievements"
 msgstr "Переглянути досягнення"
 
+#: .\apps\core\templates\core\index.html:119
 msgid "Feedback"
 msgstr "Зворотний зв’язок"
 
+#: .\apps\core\templates\core\index.html:120
 msgid "Suggest your improvements to us!"
 msgstr "Запропонуйте нам свої покращення!"
 
+#: .\apps\core\templates\core\index.html:121
 msgid "We really need it"
 msgstr "Це справді важливо для нас"
 
+#: .\apps\core\templates\core\index.html:145
 msgid "Send"
 msgstr "Надіслати"
 
+#: .\apps\core\validators.py:10
 #, python-format
 msgid "Password is too short. Minimum %(min_length)d characters."
 msgstr "Пароль надто короткий. Мінімум %(min_length)d символів."
 
+#: .\apps\core\validators.py:16
 #, python-format
 msgid "Your password must contain at least %(min_length)d characters."
 msgstr "Ваш пароль має містити щонайменше %(min_length)d символів."
 
+#: .\apps\core\views.py:51 .\apps\core\views.py:75
 msgid "Form cannot be sent. Please try again later"
 msgstr "Не вдалося надіслати форму. Спробуйте пізніше"
 
+#: .\apps\core\views.py:69
 msgid "Form sent successfully!"
 msgstr "Форму успішно надіслано!"
 
+#: .\apps\dictionary\admin.py:48 .\apps\dictionary\models.py:26
+#: .\apps\dictionary\models.py:43 .\apps\dictionary\tables\dictionary.py:50
+msgid "Topics"
+msgstr "Теми"
+
+#: .\apps\dictionary\admin.py:74
 msgid "Test words"
 msgstr "Тестові слова"
 
+#: .\apps\dictionary\admin.py:75
 msgid "Words generated from the admin panel."
 msgstr "Слова, створені з панелі адміністратора."
 
+#: .\apps\dictionary\admin.py:96
 #, python-format
 msgid "Created test words: %(count)s"
 msgstr "Створено тестових слів: %(count)s"
 
-msgid "Name"
-msgstr "Назва"
-
-msgid "Description"
-msgstr "Опис"
-
-msgid "Category"
-msgstr "Категорія"
-
-msgid "Categories"
-msgstr "Категорії"
-
+#: .\apps\dictionary\choices.py:6 .\apps\dictionary\tables\dictionary.py:128
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:83
 msgid "Learned"
 msgstr "Вивчено"
 
+#: .\apps\dictionary\choices.py:7 .\apps\dictionary\tables\dictionary.py:131
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:76
 msgid "In progress"
 msgstr "У процесі"
 
+#: .\apps\dictionary\choices.py:11
+msgid "Noun"
+msgstr "Іменник"
+
+#: .\apps\dictionary\choices.py:12
+msgid "Verb"
+msgstr "Дієслово"
+
+#: .\apps\dictionary\choices.py:13
+msgid "Adjective"
+msgstr "Прикметник"
+
+#: .\apps\dictionary\choices.py:14
+msgid "Adverb"
+msgstr "Прислівник"
+
+#: .\apps\dictionary\choices.py:15
+msgid "Pronoun"
+msgstr "Займенник"
+
+#: .\apps\dictionary\choices.py:16
+msgid "Preposition"
+msgstr "Прийменник"
+
+#: .\apps\dictionary\choices.py:17
+msgid "Conjunction"
+msgstr "Сполучник"
+
+#: .\apps\dictionary\choices.py:18
+msgid "Determiner"
+msgstr "Визначник"
+
+#: .\apps\dictionary\choices.py:19
+msgid "Interjection"
+msgstr "Вигук"
+
+#: .\apps\dictionary\choices.py:20
+msgid "Numeral"
+msgstr "Числівник"
+
+#: .\apps\dictionary\choices.py:21
+msgid "Phrase"
+msgstr "Фраза"
+
+#: .\apps\dictionary\choices.py:22
+msgid "Other"
+msgstr "Інше"
+
+#: .\apps\dictionary\choices.py:35
+msgid "Neutral"
+msgstr "Нейтральний"
+
+#: .\apps\dictionary\choices.py:36
+msgid "Formal"
+msgstr "Формальний"
+
+#: .\apps\dictionary\choices.py:37
+msgid "Informal"
+msgstr "Неформальний"
+
+#: .\apps\dictionary\choices.py:38
+msgid "Slang"
+msgstr "Сленг"
+
+#: .\apps\dictionary\choices.py:39
+msgid "Technical"
+msgstr "Технічний"
+
+#: .\apps\dictionary\choices.py:40
+msgid "Literary"
+msgstr "Літературний"
+
+#: .\apps\dictionary\choices.py:41
+msgid "Old-fashioned"
+msgstr "Застарілий"
+
+#: .\apps\dictionary\forms.py:17
+msgid "Required"
+msgstr "Обов'язково"
+
+#: .\apps\dictionary\models.py:16 .\apps\progress\models.py:99
+msgid "Code"
+msgstr "Код"
+
+#: .\apps\dictionary\models.py:17 .\apps\progress\models.py:100
+msgid "Name"
+msgstr "Назва"
+
+#: .\apps\dictionary\models.py:18 .\apps\progress\models.py:101
+msgid "Description"
+msgstr "Опис"
+
+#: .\apps\dictionary\models.py:19
+msgid "Active"
+msgstr "Активна"
+
+#: .\apps\dictionary\models.py:20
+msgid "System topic"
+msgstr "Системна тема"
+
+#: .\apps\dictionary\models.py:25
+msgid "Topic"
+msgstr "Тема"
+
+#: .\apps\dictionary\models.py:45 .\apps\dictionary\tables\dictionary.py:35
 msgid "English word"
 msgstr "Англійське слово"
 
+#: .\apps\dictionary\models.py:46
 msgid "Russian word"
 msgstr "Російське слово"
 
+#: .\apps\dictionary\models.py:51
+msgid "Part of speech"
+msgstr "Частина мови"
+
+#: .\apps\dictionary\models.py:57
+msgid "Language level"
+msgstr "Рівень мови"
+
+#: .\apps\dictionary\models.py:63
+msgid "Usage register"
+msgstr "Стиль вживання"
+
+#: .\apps\dictionary\models.py:70 .\apps\dictionary\tables\dictionary.py:69
 msgid "Status"
 msgstr "Статус"
 
+#: .\apps\dictionary\models.py:76 .\apps\progress\models.py:130
 msgid "User"
 msgstr "Користувач"
 
+#: .\apps\dictionary\models.py:81
+#: .\apps\progress\templates\progress\partials\srs_content.html:59
 msgid "Word"
 msgstr "Слово"
 
+#: .\apps\dictionary\tables\dictionary.py:42
 msgid "Translation"
 msgstr "Переклад"
 
+#: .\apps\dictionary\tables\dictionary.py:59
+#: .\apps\dictionary\templates\dictionary\partials\dictionary_table.html:49
 msgid "Pronunciation"
 msgstr "Вимова"
 
+#: .\apps\dictionary\tables\dictionary.py:112
+#: .\apps\progress\templates\progress\partials\srs_content.html:67
+#: .\apps\progress\templates\progress\partials\srs_content.html:68
+msgid "Play pronunciation"
+msgstr "Відтворити вимову"
+
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:19
+#: .\apps\dictionary\templates\dictionary\new_dictionary_word.html:10
+#: .\templates\account\login.html:23
 msgid "Vocabulary"
 msgstr "Словник"
 
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:20
 msgid "Your dictionary"
 msgstr "Ваш словник"
 
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:28
 msgid "Delete selected"
 msgstr "Видалити вибране"
 
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:48
 msgid "Search by word or translation"
 msgstr "Пошук за словом або перекладом"
 
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:58
 msgid "Searching"
 msgstr "Пошук"
 
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:69
 msgid "All"
 msgstr "Усі"
 
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:99
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:102
+msgid "All topics"
+msgstr "Усі теми"
+
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:100
+msgid "Selected"
+msgstr "Вибрано"
+
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:124
+msgid "All parts of speech"
+msgstr "Усі частини мови"
+
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:135
+msgid "All levels"
+msgstr "Усі рівні"
+
+#: .\apps\dictionary\templates\dictionary\dictionary_list.html:146
+msgid "All usage registers"
+msgstr "Усі стилі вживання"
+
+#: .\apps\dictionary\templates\dictionary\new_dictionary_word.html:11
 msgid "Add a new word to the dictionary"
 msgstr "Додати нове слово до словника"
 
-msgid "Save the word, translation, category, and learning status."
-msgstr "Збережіть слово, переклад, категорію та статус вивчення."
+#: .\apps\dictionary\templates\dictionary\new_dictionary_word.html:22
+msgid "Save the word, translation, topics, and learning details."
+msgstr "Збережіть слово, переклад, теми та параметри вивчення."
 
+#: .\apps\dictionary\templates\dictionary\new_dictionary_word.html:33
 msgid "Back"
 msgstr "Назад"
 
+#: .\apps\dictionary\templates\dictionary\new_dictionary_word.html:37
 msgid "Add"
 msgstr "Додати"
 
+#: .\apps\dictionary\templates\dictionary\partials\dictionary_table.html:27
 msgid "Translation:"
 msgstr "Переклад:"
 
-msgid "Nothing found"
-msgstr "Нічого не знайдено"
+#: .\apps\dictionary\templates\dictionary\partials\dictionary_table.html:62
+#: .\apps\progress\templates\progress\partials\srs_content.html:99
+msgid "Table navigation"
+msgstr "Навігація таблицею"
 
-msgid "No words yet"
-msgstr "Слів поки немає"
-
-msgid "Add your first word and it will appear here."
-msgstr "Додайте перше слово, і воно з’явиться тут."
-
+#: .\apps\dictionary\templates\dictionary\partials\dictionary_table.html:68
+#: .\apps\dictionary\templates\django_tables2\dictionary_bootstrap5.html:8
+#: .\apps\progress\templates\progress\partials\srs_content.html:105
 msgid "Previous page"
 msgstr "Попередня сторінка"
 
+#: .\apps\dictionary\templates\dictionary\partials\dictionary_table.html:85
+#: .\apps\dictionary\templates\django_tables2\dictionary_bootstrap5.html:18
+#: .\apps\progress\templates\progress\partials\srs_content.html:117
 msgid "Next page"
 msgstr "Наступна сторінка"
 
+#: .\apps\dictionary\templates\dictionary\partials\dictionary_table.html:96
+msgid "Nothing found"
+msgstr "Нічого не знайдено"
+
+#: .\apps\dictionary\templates\dictionary\partials\dictionary_table.html:97
+msgid "Try changing your search or filters."
+msgstr "Змініть пошуковий запит або фільтри."
+
+#: .\apps\dictionary\templates\dictionary\partials\dictionary_table.html:99
+msgid "No words yet"
+msgstr "Слів поки немає"
+
+#: .\apps\dictionary\templates\dictionary\partials\dictionary_table.html:100
+msgid "Add your first word and it will appear here."
+msgstr "Додайте перше слово, і воно з’явиться тут."
+
+#: .\apps\dictionary\topic_catalog.py:6
+msgid "Everyday life"
+msgstr "Повсякденне життя"
+
+#: .\apps\dictionary\topic_catalog.py:11
+msgid "Home"
+msgstr "Дім"
+
+#: .\apps\dictionary\topic_catalog.py:16
+msgid "Food"
+msgstr "Їжа"
+
+#: .\apps\dictionary\topic_catalog.py:21
+msgid "Work"
+msgstr "Робота"
+
+#: .\apps\dictionary\topic_catalog.py:26
+msgid "Education"
+msgstr "Освіта"
+
+#: .\apps\dictionary\topic_catalog.py:31
+msgid "Travel"
+msgstr "Подорожі"
+
+#: .\apps\dictionary\topic_catalog.py:36
+msgid "Health"
+msgstr "Здоров’я"
+
+#: .\apps\dictionary\topic_catalog.py:41
+msgid "Shopping"
+msgstr "Покупки"
+
+#: .\apps\dictionary\topic_catalog.py:46
+msgid "Communication"
+msgstr "Спілкування"
+
+#: .\apps\dictionary\topic_catalog.py:51
+msgid "Relationships"
+msgstr "Стосунки"
+
+#: .\apps\dictionary\topic_catalog.py:56
+msgid "Technology"
+msgstr "Технології"
+
+#: .\apps\dictionary\topic_catalog.py:61
+msgid "Nature"
+msgstr "Природа"
+
+#: .\apps\dictionary\topic_catalog.py:66
+msgid "Emotions"
+msgstr "Емоції"
+
+#: .\apps\dictionary\topic_catalog.py:71
+msgid "Hobbies"
+msgstr "Хобі"
+
+#: .\apps\dictionary\topic_catalog.py:76
+msgid "Culture"
+msgstr "Культура"
+
+#: .\apps\dictionary\views.py:143
 msgid "A word with this English and Russian translation already exists."
 msgstr "Слово з таким англійським і російським перекладом уже існує."
 
+#: .\apps\dictionary\views.py:151
 msgid "Added a new word"
 msgstr "Нове слово додано"
 
+#: .\apps\dictionary\views.py:184
 #, python-format
 msgid "Deleted words: %(count)s"
 msgstr "Видалено слів: %(count)s"
 
+#: .\apps\dictionary\views.py:187
 msgid "You have not selected any words."
 msgstr "Ви не вибрали жодного слова."
 
-msgid ""
-"An error occurred while awarding the achievement. Please contact the "
-"developer through the website's homepage."
-msgstr "Під час надання досягнення сталася помилка. Зв’яжіться з розробником через головну сторінку сайту."
-
-msgid "The Cleaner"
-msgstr "Прибиральник"
-
-msgid "Night Owl"
-msgstr "Нічна сова"
-
+#: .\apps\progress\constants.py:35
 msgid "Beginner"
 msgstr "Початківець"
 
+#: .\apps\progress\constants.py:36
+msgid "Learn 5 words"
+msgstr "Вивчіть 5 слів"
+
+#: .\apps\progress\constants.py:39
 msgid "First Ten"
 msgstr "Перша десятка"
 
+#: .\apps\progress\constants.py:40
+msgid "Learn 10 words"
+msgstr "Вивчіть 10 слів"
+
+#: .\apps\progress\constants.py:43
 msgid "Vocabulary Builder"
 msgstr "Будівничий словника"
 
+#: .\apps\progress\constants.py:44
+msgid "Learn 50 words"
+msgstr "Вивчіть 50 слів"
+
+#: .\apps\progress\constants.py:47
 msgid "Vocabulary Master"
 msgstr "Майстер словника"
 
+#: .\apps\progress\constants.py:48
+msgid "Learn 100 words"
+msgstr "Вивчіть 100 слів"
+
+#: .\apps\progress\constants.py:51
 msgid "One Thousand Words"
 msgstr "Тисяча слів"
 
+#: .\apps\progress\constants.py:52
+msgid "Learn 1000 words"
+msgstr "Вивчіть 1000 слів"
+
+#: .\apps\progress\constants.py:55
 msgid "First Day"
 msgstr "Перший день"
 
+#: .\apps\progress\constants.py:56
+msgid "Study for one day"
+msgstr "Займайтеся один день"
+
+#: .\apps\progress\constants.py:59
 msgid "Disciplined Learner"
 msgstr "Дисциплінований учень"
 
+#: .\apps\progress\constants.py:60
+msgid "Study for 7 days in a row"
+msgstr "Займайтеся 7 днів поспіль"
+
+#: .\apps\progress\constants.py:63
 msgid "Like Clockwork"
 msgstr "Як годинник"
 
+#: .\apps\progress\constants.py:64
+msgid "Study for 30 days in a row"
+msgstr "Займайтеся 30 днів поспіль"
+
+#: .\apps\progress\constants.py:67
+msgid "Night Owl"
+msgstr "Нічна сова"
+
+#: .\apps\progress\constants.py:68
+msgid "Study between 00:00 and 05:00"
+msgstr "Займайтеся з 00:00 до 05:00"
+
+#: .\apps\progress\constants.py:71
 msgid "First Review"
 msgstr "Перше повторення"
 
+#: .\apps\progress\constants.py:72
+msgid "Complete your first review"
+msgstr "Зробіть перше повторення"
+
+#: .\apps\progress\constants.py:75
 msgid "Power of Repetition"
 msgstr "Сила повторення"
 
+#: .\apps\progress\constants.py:76
+msgid "Complete 10 reviews"
+msgstr "Зробіть 10 повторень"
+
+#: .\apps\progress\constants.py:79
 msgid "Memory Champion"
 msgstr "Чемпіон пам’яті"
 
+#: .\apps\progress\constants.py:80
+msgid "Complete 100 reviews"
+msgstr "Зробіть 100 повторень"
+
+#: .\apps\progress\constants.py:83
 msgid "Iron Focus"
 msgstr "Залізна концентрація"
 
+#: .\apps\progress\constants.py:84
+msgid "Complete 5 reviews without mistakes"
+msgstr "Зробіть 5 повторень без помилок"
+
+#: .\apps\progress\constants.py:87
 msgid "Perfect Session"
 msgstr "Ідеальне заняття"
 
+#: .\apps\progress\constants.py:88
+msgid "Complete 10 reviews without mistakes"
+msgstr "Зробіть 10 повторень без помилок"
+
+#: .\apps\progress\constants.py:91
+msgid "The Cleaner"
+msgstr "Прибиральник"
+
+#: .\apps\progress\constants.py:92
+msgid "Delete 10 words from your study list"
+msgstr "Видаліть 10 слів зі списку вивчення"
+
+#: .\apps\progress\constants.py:101
 msgid "This word is not yet available for review."
 msgstr "Це слово ще недоступне для повторення."
 
+#: .\apps\progress\constants.py:102
 msgid "Correct! The interval has been increased."
 msgstr "Правильно! Інтервал збільшено."
 
+#: .\apps\progress\constants.py:103
 #, python-brace-format
 msgid "You have learned the word — {}!"
 msgstr "Ви вивчили слово — {}!"
 
+#: .\apps\progress\constants.py:104
 #, python-brace-format
 msgid "Incorrect. The word \"{}\" has been reset."
 msgstr "Неправильно. Слово «{}» скинуто."
 
+#: .\apps\progress\forms.py:8
 msgid "Enter translation"
 msgstr "Введіть переклад"
 
+#: .\apps\progress\models.py:26
 msgid "Interval in days"
 msgstr "Інтервал у днях"
 
+#: .\apps\progress\models.py:30
 msgid "Successful repetitions in a row"
 msgstr "Успішних повторень поспіль"
 
+#: .\apps\progress\models.py:34
 msgid "Ease factor"
 msgstr "Коефіцієнт легкості"
 
+#: .\apps\progress\models.py:38
 msgid "Next review"
 msgstr "Наступне повторення"
 
+#: .\apps\progress\models.py:44
 msgid "SRS object"
 msgstr "Об’єкт SRS"
 
+#: .\apps\progress\models.py:45
 msgid "SRS objects"
 msgstr "Об’єкти SRS"
 
+#: .\apps\progress\models.py:102
 msgid "Secret achievement"
 msgstr "Секретне досягнення"
 
+#: .\apps\progress\models.py:106
+msgid "Icon"
+msgstr "Значок"
+
+#: .\apps\progress\models.py:107
+msgid "Bootstrap Icons class, for example: bi-book-fill"
+msgstr "Клас Bootstrap Icons, наприклад: bi-book-fill"
+
+#: .\apps\progress\models.py:111 .\apps\progress\models.py:133
 msgid "Achievement"
 msgstr "Досягнення"
 
+#: .\apps\progress\models.py:136
 msgid "Award date and time"
 msgstr "Дата й час отримання"
 
+#: .\apps\progress\models.py:141
 msgid "User achievement"
 msgstr "Досягнення користувача"
 
+#: .\apps\progress\models.py:142
 msgid "User achievements"
 msgstr "Досягнення користувачів"
 
+#: .\apps\progress\services\srs_handlers.py:46
 msgid "Incorrect form"
 msgstr "Форма заповнена неправильно"
 
+#: .\apps\progress\templates\progress\achievements.html:16
 msgid "Your achievements"
 msgstr "Ваші досягнення"
 
+#: .\apps\progress\templates\progress\achievements.html:31
 msgid "Received:"
 msgstr "Отримано:"
 
+#: .\apps\progress\templates\progress\achievements.html:40
 msgid "You do not have any achievements yet"
 msgstr "У вас поки немає досягнень"
 
+#: .\apps\progress\templates\progress\achievements.html:46
 msgid "Available achievements"
 msgstr "Доступні досягнення"
 
+#: .\apps\progress\templates\progress\achievements.html:67
 msgid "All available achievements are unlocked"
 msgstr "Усі доступні досягнення розблоковано"
 
+#: .\apps\progress\templates\progress\achievements.html:68
 msgid "New goals will appear here when more achievements are added."
 msgstr "Нові цілі з’являться тут, коли буде додано більше досягнень."
 
+#: .\apps\progress\templates\progress\achievements.html:74
 msgid "Secret achievements"
 msgstr "Секретні досягнення"
 
+#: .\apps\progress\templates\progress\achievements.html:94
 msgid "No secret achievements left"
 msgstr "Секретних досягнень не залишилося"
 
+#: .\apps\progress\templates\progress\achievements.html:95
 msgid "Every hidden challenge has already been revealed or completed."
 msgstr "Кожне приховане випробування вже відкрито або виконано."
 
-msgid "Progress"
-msgstr "Прогрес"
-
-msgid "Review words at the right moment, before they fade from memory."
-msgstr "Повторюйте слова в потрібний момент, перш ніж вони зникнуть із пам’яті."
-
+#: .\apps\progress\templates\progress\partials\srs_content.html:5
 msgid "Review queue"
 msgstr "Черга повторення"
 
+#: .\apps\progress\templates\progress\partials\srs_content.html:6
 msgid "Words to study"
 msgstr "Слова для вивчення"
 
+#: .\apps\progress\templates\progress\partials\srs_content.html:8
 msgid "SRS statistics"
 msgstr "Статистика SRS"
 
+#: .\apps\progress\templates\progress\partials\srs_content.html:11
+#: .\apps\progress\templates\progress\partials\srs_content.html:29
 msgid "Ready now"
 msgstr "Готові зараз"
 
+#: .\apps\progress\templates\progress\partials\srs_content.html:15
 msgid "Waiting"
 msgstr "Очікують"
 
+#: .\apps\progress\templates\progress\partials\srs_content.html:19
 msgid "Total"
 msgstr "Усього"
 
+#: .\apps\progress\templates\progress\partials\srs_content.html:28
 msgid "Available in:"
 msgstr "Доступно через:"
 
-msgid "Play pronunciation"
-msgstr "Відтворити вимову"
-
+#: .\apps\progress\templates\progress\partials\srs_content.html:81
 msgid "Check"
 msgstr "Перевірити"
 
+#: .\apps\progress\templates\progress\partials\srs_content.html:92
 msgid "No words to review"
 msgstr "Немає слів для повторення"
 
+#: .\apps\progress\templates\progress\partials\srs_content.html:93
 msgid "Add words to your dictionary to start a new review queue."
 msgstr "Додайте слова до словника, щоб створити нову чергу повторення."
 
+#: .\apps\progress\templates\progress\srs.html:5
+msgid "Progress"
+msgstr "Прогрес"
+
+#: .\apps\progress\templates\progress\srs.html:22
+msgid "Review words at the right moment, before they fade from memory."
+msgstr ""
+"Повторюйте слова в потрібний момент, перш ніж вони зникнуть із пам’яті."
+
+#: .\templates\account\login.html:7 .\templates\account\login.html:32
+#: .\templates\account\login.html:61 .\templates\base.html:90
 msgid "Log in"
 msgstr "Увійти"
 
+#: .\templates\account\login.html:18
 msgid "Welcome back"
 msgstr "Раді бачити знову"
 
+#: .\templates\account\login.html:19
 msgid "Keep your English moving"
 msgstr "Продовжуйте вдосконалювати англійську"
 
+#: .\templates\account\login.html:20
 msgid ""
 "Return to your dictionary, SRS queue, and achievements from one calm "
 "learning space."
-msgstr "Поверніться до словника, черги SRS і досягнень у єдиному зручному просторі для навчання."
+msgstr ""
+"Поверніться до словника, черги SRS і досягнень у єдиному зручному просторі "
+"для навчання."
 
+#: .\templates\account\login.html:31 .\templates\account\password_reset.html:18
+#: .\templates\account\password_reset_from_key.html:30
+#: .\templates\account\signup.html:31
 msgid "Account"
 msgstr "Обліковий запис"
 
+#: .\templates\account\login.html:37
 msgid "Username"
 msgstr "Ім’я користувача"
 
+#: .\templates\account\login.html:41
+#: .\templates\account\password_reset_from_key.html:18
 msgid "Password"
 msgstr "Пароль"
 
+#: .\templates\account\login.html:56
 msgid "Forgot password?"
 msgstr "Забули пароль?"
 
+#: .\templates\account\login.html:57 .\templates\account\password_reset.html:43
 msgid "Create an account"
 msgstr "Створити обліковий запис"
 
+#: .\templates\account\password_reset.html:7
+#: .\templates\account\password_reset.html:19
 msgid "Password reset"
 msgstr "Скидання пароля"
 
+#: .\templates\account\password_reset.html:20
 msgid ""
 "Enter your email and we will send instructions for returning to your "
 "learning space."
-msgstr "Введіть електронну адресу, і ми надішлемо інструкції для відновлення доступу до навчання."
+msgstr ""
+"Введіть електронну адресу, і ми надішлемо інструкції для відновлення доступу "
+"до навчання."
 
+#: .\templates\account\password_reset.html:22
 msgid "Learning flow"
 msgstr "Процес навчання"
 
+#: .\templates\account\password_reset.html:23
+#: .\templates\account\password_reset.html:47
 msgid "Send link"
 msgstr "Надіслати посилання"
 
+#: .\templates\account\password_reset.html:24
+#: .\templates\account\password_reset_from_key.html:23
 msgid "Secure account"
 msgstr "Захистити обліковий запис"
 
+#: .\templates\account\password_reset.html:30
 msgid "Recover access"
 msgstr "Відновити доступ"
 
+#: .\templates\account\password_reset.html:42
 msgid "Remembered your password?"
 msgstr "Згадали пароль?"
 
+#: .\templates\account\password_reset_done.html:5
 msgid ""
 "We have sent you an email. If you do not receive it, please check your spam "
 "folder. Otherwise, contact us if it does not arrive within a few minutes."
-msgstr "Ми надіслали вам лист. Якщо ви його не отримали, перевірте папку «Спам». Зв’яжіться з нами, якщо лист не надійде протягом кількох хвилин."
+msgstr ""
+"Ми надіслали вам лист. Якщо ви його не отримали, перевірте папку «Спам». "
+"Зв’яжіться з нами, якщо лист не надійде протягом кількох хвилин."
 
+#: .\templates\account\password_reset_from_key.html:7
+#: .\templates\account\password_reset_from_key.html:31
+#: .\templates\account\password_reset_from_key.html:59
 msgid "Change password"
 msgstr "Змінити пароль"
 
+#: .\templates\account\password_reset_from_key.html:19
 msgid "Set a new password"
 msgstr "Установіть новий пароль"
 
+#: .\templates\account\password_reset_from_key.html:20
 msgid "Choose a fresh password and return to your learning space."
 msgstr "Виберіть новий пароль і поверніться до навчання."
 
+#: .\templates\account\password_reset_from_key.html:24
 msgid "Keep learning"
 msgstr "Продовжити навчання"
 
+#: .\templates\account\password_reset_from_key.html:35
 msgid "The password reset link is invalid. Please request a new one."
 msgstr "Посилання для скидання пароля недійсне. Запросіть нове."
 
+#: .\templates\account\password_reset_from_key.html:41
 msgid "New password"
 msgstr "Новий пароль"
 
+#: .\templates\account\password_reset_from_key.html:45
 msgid "Repeat password"
 msgstr "Повторіть пароль"
 
+#: .\templates\account\password_reset_from_key_done.html:5
 msgid "Your password has been changed."
 msgstr "Ваш пароль змінено."
 
+#: .\templates\account\signup.html:7 .\templates\account\signup.html:32
 msgid "Sign up"
 msgstr "Реєстрація"
 
+#: .\templates\account\signup.html:18
 msgid "New learner"
 msgstr "Новий учень"
 
+#: .\templates\account\signup.html:19
 msgid "Start building your vocabulary"
 msgstr "Почніть розширювати свій словник"
 
+#: .\templates\account\signup.html:20
 msgid ""
 "Create an account and keep every word, review, and achievement connected to "
 "your progress."
-msgstr "Створіть обліковий запис, щоб кожне слово, повторення й досягнення були пов’язані з вашим прогресом."
+msgstr ""
+"Створіть обліковий запис, щоб кожне слово, повторення й досягнення були "
+"пов’язані з вашим прогресом."
 
+#: .\templates\account\signup.html:23
 msgid "Add words"
 msgstr "Додавайте слова"
 
+#: .\templates\account\signup.html:24
 msgid "Review"
 msgstr "Повторюйте"
 
+#: .\templates\account\signup.html:25
 msgid "Grow"
 msgstr "Розвивайтеся"
 
+#: .\templates\account\signup.html:51
 msgid "Already have an account?"
 msgstr "Уже маєте обліковий запис?"
 
+#: .\templates\account\signup.html:55
 msgid "Register"
 msgstr "Зареєструватися"
 
+#: .\templates\base.html:67
 msgid "Main"
 msgstr "Головна"
 
+#: .\templates\base.html:82
 msgid "SRS"
 msgstr "SRS"
 
+#: .\templates\base.html:91
 msgid "or"
 msgstr "або"
 
+#: .\templates\base.html:93
 msgid "Sign in"
 msgstr "Зареєструватися"
 
+#: .\templates\base.html:95
 msgid "Welcome"
 msgstr "Ласкаво просимо"
 
+#: .\templates\base.html:98
 msgid "Exit"
 msgstr "Вийти"
 
+#: .\templates\base.html:104
 msgid "Change language"
 msgstr "Змінити мову"
 
+#: .\templates\base.html:128
 msgid "Copyright 2026 &copy; Made by vitalion"
 msgstr "Copyright 2026 &copy; Створено vitalion"
 
+#: .\templates\includes\toast_achievement_message.html:7
 msgid "New achievement:"
 msgstr "Нове досягнення:"
 
+#: .\templates\includes\toast_achievement_message.html:13
+#: .\templates\includes\toast_default_message.html:10
+#: .\templates\includes\toast_error_message.html:10
+#: .\templates\includes\toast_success_message.html:13
 msgid "Close"
 msgstr "Закрити"
 
-msgid "Usage register"
-msgstr "Стиль вживання"
+#~ msgid "Category"
+#~ msgstr "Категорія"
 
-msgid "Topics"
-msgstr "Теми"
+#~ msgid "Categories"
+#~ msgstr "Категорії"
 
-msgid "Part of speech"
-msgstr "Частина мови"
+#~ msgid "Save the word, translation, category, and learning status."
+#~ msgstr "Збережіть слово, переклад, категорію та статус вивчення."
 
-msgid "Language level"
-msgstr "Рівень мови"
-
-msgid "Required"
-msgstr "Обов'язково"
-
-msgid "All usage registers"
-msgstr "Усі стилі вживання"
-
-msgid "All topics"
-msgstr "Усі теми"
-
-msgid "Selected"
-msgstr "Вибрано"
-
-msgid "All parts of speech"
-msgstr "Усі частини мови"
-
-msgid "All levels"
-msgstr "Усі рівні"
-
-msgid "Noun"
-msgstr "Іменник"
-
-msgid "Verb"
-msgstr "Дієслово"
-
-msgid "Adjective"
-msgstr "Прикметник"
-
-msgid "Adverb"
-msgstr "Прислівник"
-
-msgid "Pronoun"
-msgstr "Займенник"
-
-msgid "Preposition"
-msgstr "Прийменник"
-
-msgid "Conjunction"
-msgstr "Сполучник"
-
-msgid "Determiner"
-msgstr "Визначник"
-
-msgid "Interjection"
-msgstr "Вигук"
-
-msgid "Numeral"
-msgstr "Числівник"
-
-msgid "Phrase"
-msgstr "Фраза"
-
-msgid "Other"
-msgstr "Інше"
-
-msgid "Neutral"
-msgstr "Нейтральний"
-
-msgid "Formal"
-msgstr "Формальний"
-
-msgid "Informal"
-msgstr "Неформальний"
-
-msgid "Slang"
-msgstr "Сленг"
-
-msgid "Technical"
-msgstr "Технічний"
-
-msgid "Literary"
-msgstr "Літературний"
-
-msgid "Old-fashioned"
-msgstr "Застарілий"
-
-msgid "Save the word, translation, topics, and learning details."
-msgstr "Збережіть слово, переклад, теми та параметри вивчення."
-
-msgid "Try changing your search or filters."
-msgstr "Змініть пошуковий запит або фільтри."
-
-msgid "Learn 5 words"
-msgstr "Вивчіть 5 слів"
-
-msgid "Learn 10 words"
-msgstr "Вивчіть 10 слів"
-
-msgid "Learn 50 words"
-msgstr "Вивчіть 50 слів"
-
-msgid "Learn 100 words"
-msgstr "Вивчіть 100 слів"
-
-msgid "Learn 1000 words"
-msgstr "Вивчіть 1000 слів"
-
-msgid "Study for one day"
-msgstr "Займайтеся один день"
-
-msgid "Study for 7 days in a row"
-msgstr "Займайтеся 7 днів поспіль"
-
-msgid "Study for 30 days in a row"
-msgstr "Займайтеся 30 днів поспіль"
-
-msgid "Study between 00:00 and 05:00"
-msgstr "Займайтеся з 00:00 до 05:00"
-
-msgid "Complete your first review"
-msgstr "Зробіть перше повторення"
-
-msgid "Complete 10 reviews"
-msgstr "Зробіть 10 повторень"
-
-msgid "Complete 100 reviews"
-msgstr "Зробіть 100 повторень"
-
-msgid "Complete 5 reviews without mistakes"
-msgstr "Зробіть 5 повторень без помилок"
-
-msgid "Complete 10 reviews without mistakes"
-msgstr "Зробіть 10 повторень без помилок"
-
-msgid "Delete 10 words from your study list"
-msgstr "Видаліть 10 слів зі списку вивчення"
-
-msgid "Code"
-msgstr "Код"
+#~ msgid ""
+#~ "An error occurred while awarding the achievement. Please contact the "
+#~ "developer through the website's homepage."
+#~ msgstr ""
+#~ "Під час надання досягнення сталася помилка. Зв’яжіться з розробником "
+#~ "через головну сторінку сайту."

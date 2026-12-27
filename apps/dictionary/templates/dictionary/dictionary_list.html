@@ -108,9 +108,9 @@
                                            type="checkbox"
                                            name="topic"
                                            value="{{ item.code }}"
-                                           data-topic-name="{{ item.name }}"
+                                           data-topic-name="{{ item.display_name }}"
                                            {% if item.code in selected_topics %}checked{% endif %}>
-                                    <span>{{ item.name }}</span>
+                                    <span>{{ item.display_name }}</span>
                                 </label>
                             {% endfor %}
                         </div>

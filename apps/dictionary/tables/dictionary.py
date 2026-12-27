@@ -119,7 +119,7 @@ class DictionaryTable(tables.Table):
         return format_html_join(
             " ",
             '<span class="badge text-bg-light border">{}</span>',
-            ((topic.name,) for topic in topics),
+            ((topic.display_name,) for topic in topics),
         )
 
     def render_status(self, value, record):

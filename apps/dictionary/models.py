@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 from django_lifecycle import AFTER_CREATE, LifecycleModel, hook
 
@@ -27,7 +28,14 @@ class Topic(models.Model):
         indexes = [models.Index(fields=["created_at", "updated_at"])]
 
     def __str__(self):
-        return self.name
+        return self.display_name
+
+    @property
+    def display_name(self):
+        translated = gettext(self.name)
+        if translated == self.name:
+            return self.name
+        return f"{translated} ({self.name})"
 
 
 class Word(LifecycleModel):
