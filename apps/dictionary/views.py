@@ -2,6 +2,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db import IntegrityError
+from django.db import transaction
 from django.db.models import Q
 from django.shortcuts import redirect
 from django.shortcuts import render
@@ -136,7 +137,12 @@ class NewDictionaryWordView(LoginRequiredMixin, CreateView):
         word.user = self.request.user
 
         try:
-            word.save()
+            # The word, its topics and the SRS item are saved together or not at all
+            with transaction.atomic():
+                word.save()
+                form.save_m2m()
+                if word.status == StudyStatus.PROCESS:
+                    UserSRS.objects.create(word=word, user=self.request.user)
         except IntegrityError:
             messages.error(
                 self.request,
@@ -144,10 +150,6 @@ class NewDictionaryWordView(LoginRequiredMixin, CreateView):
             )
             return self.form_invalid(form)
 
-        form.save_m2m()
-
-        if word.status == StudyStatus.PROCESS:
-            UserSRS.objects.create(word=word, user=self.request.user)
         messages.info(self.request, _("Added a new word"))
 
         return redirect(self.success_url)
