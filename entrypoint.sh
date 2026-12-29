@@ -1,18 +1,9 @@
 #!/bin/sh
-
-if [ -n "$DB_HOST" ] && [ -n "$DB_PORT" ]
-then
-    echo "Wait postgres..."
-
-    while ! nc -z "$DB_HOST" "$DB_PORT"; do
-      sleep 0.5
-    done
-
-    echo "PostgreSQL is ready!"
-fi
+set -e
 
 python manage.py migrate
 python manage.py sync_topics
+python manage.py sync_achievements
 python manage.py collectstatic --noinput
 
 echo "

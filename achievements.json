@@ -1,0 +1,152 @@
+[
+  {
+    "model": "progress.achievement",
+    "fields": {
+      "code": "beginner",
+      "name": "Начинающий",
+      "description": "Выучите 5 слов",
+      "is_secret": false,
+      "icon": "bi-flower1"
+    }
+  },
+  {
+    "model": "progress.achievement",
+    "fields": {
+      "code": "first-ten",
+      "name": "Первый десяток",
+      "description": "Выучите 10 слов",
+      "is_secret": false,
+      "icon": "bi-list-ol"
+    }
+  },
+  {
+    "model": "progress.achievement",
+    "fields": {
+      "code": "vocabulary-builder",
+      "name": "Словарный строитель",
+      "description": "Выучите 50 слов",
+      "is_secret": false,
+      "icon": "bi-bricks"
+    }
+  },
+  {
+    "model": "progress.achievement",
+    "fields": {
+      "code": "vocabulary-master",
+      "name": "Лексический мастер",
+      "description": "Выучите 100 слов",
+      "is_secret": false,
+      "icon": "bi-book-half"
+    }
+  },
+  {
+    "model": "progress.achievement",
+    "fields": {
+      "code": "one-thousand-words",
+      "name": "Тысяча слов",
+      "description": "Выучите 1000 слов",
+      "is_secret": false,
+      "icon": "bi-collection-fill"
+    }
+  },
+  {
+    "model": "progress.achievement",
+    "fields": {
+      "code": "first-day",
+      "name": "Первый день",
+      "description": "Занимайтесь один день",
+      "is_secret": false,
+      "icon": "bi-sunrise-fill"
+    }
+  },
+  {
+    "model": "progress.achievement",
+    "fields": {
+      "code": "disciplined-learner",
+      "name": "Ученик дисциплины",
+      "description": "Занимайтесь 7 дней подряд",
+      "is_secret": false,
+      "icon": "bi-calendar-week-fill"
+    }
+  },
+  {
+    "model": "progress.achievement",
+    "fields": {
+      "code": "like-clockwork",
+      "name": "Ты как часы",
+      "description": "Занимайтесь 30 дней подряд",
+      "is_secret": false,
+      "icon": "bi-clock-fill"
+    }
+  },
+  {
+    "model": "progress.achievement",
+    "fields": {
+      "code": "night-owl",
+      "name": "Ночной совёнок",
+      "description": "Занимайтесь с 00:00 до 05:00",
+      "is_secret": true,
+      "icon": "bi-moon-stars-fill"
+    }
+  },
+  {
+    "model": "progress.achievement",
+    "fields": {
+      "code": "first-review",
+      "name": "Первое повторение",
+      "description": "Сделайте первое повторение",
+      "is_secret": false,
+      "icon": "bi-arrow-repeat"
+    }
+  },
+  {
+    "model": "progress.achievement",
+    "fields": {
+      "code": "power-of-repetition",
+      "name": "Сила повторения",
+      "description": "Сделайте 10 повторений",
+      "is_secret": false,
+      "icon": "bi-lightning-charge-fill"
+    }
+  },
+  {
+    "model": "progress.achievement",
+    "fields": {
+      "code": "memory-champion",
+      "name": "Чемпион памяти",
+      "description": "Сделайте 100 повторений",
+      "is_secret": false,
+      "icon": "bi-trophy-fill"
+    }
+  },
+  {
+    "model": "progress.achievement",
+    "fields": {
+      "code": "iron-focus",
+      "name": "Железная концентрация",
+      "description": "Сделайте 5 повторений без ошибок",
+      "is_secret": false,
+      "icon": "bi-bullseye"
+    }
+  },
+  {
+    "model": "progress.achievement",
+    "fields": {
+      "code": "perfect-session",
+      "name": "Безупречная сессия",
+      "description": "Сделайте 10 повторений без ошибок",
+      "is_secret": false,
+      "icon": "bi-patch-check-fill"
+    }
+  },
+  {
+    "model": "progress.achievement",
+    "fields": {
+      "code": "the-cleaner",
+      "name": "Очиститель",
+      "description": "Удалите 10 слов из списка изучения",
+      "is_secret": true,
+      "icon": "bi-eraser-fill"
+    }
+  }
+]

@@ -220,11 +220,6 @@ dev = [
     { name = "ruff" },
 ]
 
-[package.dev-dependencies]
-dev = [
-    { name = "django-seal" },
-]
-
 [package.metadata]
 requires-dist = [
     { name = "asgiref", specifier = ">=3.9.1" },
@@ -252,9 +247,6 @@ requires-dist = [
     { name = "tzdata", specifier = ">=2025.2" },
 ]
 provides-extras = ["dev"]
-
-[package.metadata.requires-dev]
-dev = [{ name = "django-seal", specifier = ">=1.7.1" }]
 
 [[package]]
 name = "filelock"

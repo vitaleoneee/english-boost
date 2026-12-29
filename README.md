@@ -23,117 +23,142 @@ user-friendly platform with a spaced repetition system (SRS), a personal diction
 
 ## 👨‍💻 Docker Installation
 
+You need [Docker](https://docs.docker.com/get-started/get-docker/) with Docker Compose. Port 80 must be free.
+
 1. Clone the repository
     ```bash
     git clone https://github.com/vitaleoneee/english-boost.git
     cd english-boost
+    ```
 
-2. Create an .env file and fill the required variables:
-   ```bash
-   cp .env.example .env
-   
-   # Fill the variables in the newly created file with your data
-      DB_NAME=english-boost
-      DB_USER=postgres
-      DB_PASSWORD=your-db-password
-      ...
+2. Create a `.env` file from the example:
+    ```bash
+    cp .env.example .env
+    ```
+
+   Replace these values with your own:
+
+   | Variable | Meaning |
+   |---|---|
+   | `DB_NAME`, `DB_USER`, `DB_PASSWORD` | database that will be created on the first start |
+   | `SECRET_KEY` | any long random string |
+   | `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_PASSWORD`, `DJANGO_SUPERUSER_EMAIL` | your admin account |
+
+   Keep `DB_HOST=db` and `REDIS_HOST=redis`. `EMAIL_HOST_USER` and `EMAIL_HOST_PASSWORD` are only needed to send emails (for example, password reset).
 
 3. Build and run the containers:
     ```bash
     docker compose up --build --watch
+    ```
 
-This will automatically:
+On every start the application will automatically:
 
-* Wait for PostgreSQL
+* Wait until PostgreSQL is ready
 * Apply migrations
-* Load fixtures
-* Start the Django server
+* Create or update system topics and achievements
+* Collect static files
+* Create the superuser, if it does not exist
+* Start Gunicorn
+
+Then open the site at http://localhost and the admin panel at http://localhost/admin/
 
 🔧 Useful Docker Commands
 
-1. Rebuild containers:
+1. Run in background:
     ```bash
-    docker compose up --build --watch
+    docker compose up --build -d
+    ```
 
-2. Run in background:
-    ```bash
-    docker compose up -d
-
-3. Stop:
+2. Stop:
     ```bash
     docker compose down
+    ```
 
-4. View logs:
+3. View logs:
     ```bash
-   docker compose logs -f
+    docker compose logs -f
+    ```
+
+4. Stop and **delete the database**:
+    ```bash
+    docker compose down -v
+    ```
 
 ## Below is a detailed guide on how to install the application WITHOUT Docker and NGINX 👇
 
 <details>
-Installation
+<summary>Installation</summary>
 
-1. Clone the repository or copy the project folder to your local machine.
+You need Python 3.12+, [uv](https://docs.astral.sh/uv/getting-started/installation/), PostgreSQL and Redis.
+
+1. Clone the repository and go to the project folder:
     ```bash
     git clone https://github.com/vitaleoneee/english-boost.git
+    cd english-boost
+    ```
 
-2. Navigate to the project folder:
-   ```bash
-   cd english-boost
-3. Create and activate a virtual environment:
+2. Install dependencies (uv creates the virtual environment itself):
     ```bash
-   python -m venv .venv
-   source .venv/bin/activate      # for Linux/macOS
-    .venv\Scripts\activate         # for Windows
-4. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
+    uv sync
+    ```
 
-5. Install Redis
+3. Install and start Redis
 
-- Windows:
-  Download the installer from [here](https://github.com/tporadowski/redis/releases)
-- Ubuntu/Debian:
+   - Windows: download the installer from [here](https://github.com/tporadowski/redis/releases), then run `redis-server`
+   - Ubuntu/Debian:
+       ```bash
+       sudo apt update
+       sudo apt install redis-server
+       sudo service redis-server start
+       ```
+   - macOS (Homebrew):
+       ```bash
+       brew install redis
+       brew services start redis
+       ```
+
+4. Create the database (PostgreSQL must be running):
     ```bash
-    sudo apt update
-    sudo apt install redis-server
-    sudo service redis-server start
-- macOS (Homebrew):
+    createdb -h 127.0.0.1 -U postgres english-boost
+    ```
+
+   On Windows `createdb.exe` is in `C:\Program Files\PostgreSQL\<version>\bin`. You can also create the database in pgAdmin.
+
+5. Create a `.env` file from the example:
     ```bash
-    brew install redis
-    brew services start redis
+    cp .env.example .env
+    ```
 
-6. Open the folder and Start Redis
-    ```bash
-   redis-server
-
-7. Create a .env file based on the example:
-   ```bash
-   cp .env.example .env
-
-8. Specify variables in .env
+6. Set these variables in `.env`:
     ```bash
     DEBUG=True
     SECRET_KEY=your-secret-key
-    DB_NAME=your-db-name
-    DB_USER=your-user
+    DB_NAME=english-boost
+    DB_USER=postgres
     DB_PASSWORD=your-password
-    DB_HOST=localhost
+    DB_HOST=127.0.0.1
     DB_PORT=5432
-    EMAIL_HOST_USER=your-email@gmail.com
-    EMAIL_HOST_PASSWORD=your-email-password
-    REDIS_HOST=localhost
+    REDIS_HOST=127.0.0.1
     REDIS_PORT=6379
     REDIS_DB=0
+    ```
 
-9. Set up the database (*Make sure PostgreSQL is running and the database is created.*)
+7. Apply migrations and load system topics and achievements:
     ```bash
-    python manage.py migrate
-10. Create a superuser
+    uv run python manage.py migrate
+    uv run python manage.py sync_topics
+    uv run python manage.py sync_achievements
+    ```
+
+8. Create a superuser:
     ```bash
-    python manage.py createsuperuser
-11. Start the server
+    uv run python manage.py createsuperuser
+    ```
+
+9. Start the server and open http://127.0.0.1:8000
     ```bash
-    python manage.py runserver
+    uv run python manage.py runserver
+    ```
 
 </details>
 

@@ -13,7 +13,9 @@ services:
           ignore:
             - .venv/
         - action: rebuild
-          path: ./requirements.txt
+          path: ./pyproject.toml
+        - action: rebuild
+          path: ./uv.lock
         - action: rebuild
           path: ./entrypoint.sh
     restart: unless-stopped
@@ -21,7 +23,10 @@ services:
       - .env
 
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
   db:
     image: postgres:16.11-bookworm
     container_name: db
@@ -32,13 +37,17 @@ services:
       - POSTGRES_PASSWORD=${DB_PASSWORD}
       - POSTGRES_USER=${DB_USER}
       - POSTGRES_DB=${DB_NAME}
+    healthcheck:
+      # -h forces TCP: the temporary server used during initialization does not listen on it
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
 
   redis:
     image: redis:6.2-bookworm
     container_name: redis
     restart: unless-stopped
-    depends_on:
-      - db
 
   nginx:
     image: nginx:latest
