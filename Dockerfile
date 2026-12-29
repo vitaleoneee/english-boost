@@ -2,16 +2,16 @@ FROM python:3.13-slim-bookworm
 
 WORKDIR /usr/src/english-boost
 
-RUN apt-get update \
-    && apt-get install -y netcat-openbsd \
-    && pip install --upgrade pip \
-    && rm -rf /var/lib/apt/lists/*
+COPY --from=ghcr.io/astral-sh/uv:0.12.8 /uv /bin/uv
 
-ENV PYTHONUNBUFFERED=1
+# The virtual environment lives outside the project folder, so synced files never overwrite it
+ENV PYTHONUNBUFFERED=1 \
+    UV_PROJECT_ENVIRONMENT=/opt/venv \
+    PATH="/opt/venv/bin:$PATH"
 
-COPY ./requirements.txt .
+COPY pyproject.toml uv.lock ./
 
-RUN pip install --no-cache-dir -r requirements.txt
+RUN uv sync --locked --no-dev --no-install-project --no-cache
 
 COPY . .
 

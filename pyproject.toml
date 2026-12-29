@@ -43,8 +43,3 @@ exclude = [
     "F403",
     "E402",
 ]
-
-[dependency-groups]
-dev = [
-    "django-seal>=1.7.1",
-]
