@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.db.models.functions import Lower
 from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 from django_lifecycle import AFTER_CREATE, LifecycleModel, hook
@@ -83,8 +84,11 @@ class Word(LifecycleModel):
         ordering = ["-status", "english_name"]
         indexes = [models.Index(fields=["created_at", "updated_at"])]
         constraints = [
+            # Words that differ only in letter case are duplicates
             models.UniqueConstraint(
-                fields=["user", "english_name", "russian_name"],
+                "user",
+                Lower("english_name"),
+                Lower("russian_name"),
                 name="unique_user_word_translation",
             )
         ]
