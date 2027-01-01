@@ -3,7 +3,7 @@
         {% include 'includes/toast_achievement_message.html' with message=user_achievement.achievement.title description=user_achievement.achievement.text icon=user_achievement.achievement.icon %}
     {% endfor %}
     <div class="d-none"
-         hx-post="{% url 'core:mark-achievements-seen' %}"
+         hx-post="{% url 'achievements:mark-seen' %}"
          hx-trigger="load"
          hx-swap="none"></div>
 {% endif %}

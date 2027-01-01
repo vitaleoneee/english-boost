@@ -2,13 +2,13 @@ import logging
 
 from django.utils import timezone
 
-from apps.progress.constants import (
+from apps.achievements.constants import (
     WORD_ACHIEVEMENTS,
     TIME_ACHIEVEMENTS,
     SRS_ACHIEVEMENTS,
     FLAWLESS_SRS_ACHIEVEMENTS,
 )
-from apps.progress.models import Achievement, UserAchievement
+from apps.achievements.models import Achievement, UserAchievement
 from redis_service import r
 
 logger = logging.getLogger(__name__)

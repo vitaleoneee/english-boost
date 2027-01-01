@@ -3,7 +3,7 @@ import json
 from django.conf import settings
 from django.core.management.base import BaseCommand
 
-from apps.progress.models import Achievement
+from apps.achievements.models import Achievement
 
 ACHIEVEMENTS_FILE = settings.BASE_DIR.parent / "achievements.json"
 

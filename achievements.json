@@ -1,6 +1,6 @@
 [
   {
-    "model": "progress.achievement",
+    "model": "achievements.achievement",
     "fields": {
       "code": "beginner",
       "name": "Начинающий",
@@ -10,7 +10,7 @@
     }
   },
   {
-    "model": "progress.achievement",
+    "model": "achievements.achievement",
     "fields": {
       "code": "first-ten",
       "name": "Первый десяток",
@@ -20,7 +20,7 @@
     }
   },
   {
-    "model": "progress.achievement",
+    "model": "achievements.achievement",
     "fields": {
       "code": "vocabulary-builder",
       "name": "Словарный строитель",
@@ -30,7 +30,7 @@
     }
   },
   {
-    "model": "progress.achievement",
+    "model": "achievements.achievement",
     "fields": {
       "code": "vocabulary-master",
       "name": "Лексический мастер",
@@ -40,7 +40,7 @@
     }
   },
   {
-    "model": "progress.achievement",
+    "model": "achievements.achievement",
     "fields": {
       "code": "one-thousand-words",
       "name": "Тысяча слов",
@@ -50,7 +50,7 @@
     }
   },
   {
-    "model": "progress.achievement",
+    "model": "achievements.achievement",
     "fields": {
       "code": "first-day",
       "name": "Первый день",
@@ -60,7 +60,7 @@
     }
   },
   {
-    "model": "progress.achievement",
+    "model": "achievements.achievement",
     "fields": {
       "code": "disciplined-learner",
       "name": "Ученик дисциплины",
@@ -70,7 +70,7 @@
     }
   },
   {
-    "model": "progress.achievement",
+    "model": "achievements.achievement",
     "fields": {
       "code": "like-clockwork",
       "name": "Ты как часы",
@@ -80,7 +80,7 @@
     }
   },
   {
-    "model": "progress.achievement",
+    "model": "achievements.achievement",
     "fields": {
       "code": "night-owl",
       "name": "Ночной совёнок",
@@ -90,7 +90,7 @@
     }
   },
   {
-    "model": "progress.achievement",
+    "model": "achievements.achievement",
     "fields": {
       "code": "first-review",
       "name": "Первое повторение",
@@ -100,7 +100,7 @@
     }
   },
   {
-    "model": "progress.achievement",
+    "model": "achievements.achievement",
     "fields": {
       "code": "power-of-repetition",
       "name": "Сила повторения",
@@ -110,7 +110,7 @@
     }
   },
   {
-    "model": "progress.achievement",
+    "model": "achievements.achievement",
     "fields": {
       "code": "memory-champion",
       "name": "Чемпион памяти",
@@ -120,7 +120,7 @@
     }
   },
   {
-    "model": "progress.achievement",
+    "model": "achievements.achievement",
     "fields": {
       "code": "iron-focus",
       "name": "Железная концентрация",
@@ -130,7 +130,7 @@
     }
   },
   {
-    "model": "progress.achievement",
+    "model": "achievements.achievement",
     "fields": {
       "code": "perfect-session",
       "name": "Безупречная сессия",
@@ -140,7 +140,7 @@
     }
   },
   {
-    "model": "progress.achievement",
+    "model": "achievements.achievement",
     "fields": {
       "code": "the-cleaner",
       "name": "Очиститель",

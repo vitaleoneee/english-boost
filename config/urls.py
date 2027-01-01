@@ -11,6 +11,8 @@ urlpatterns = [
     path("dictionary/", include("apps.dictionary.urls"), name="dictionary"),
     # Include progress application route
     path("progress/", include("apps.progress.urls"), name="progress"),
+    # Include achievements application route
+    path("achievements/", include("apps.achievements.urls"), name="achievements"),
     # Auth route
     path("accounts/signup/", account_views.signup, name="account_signup"),
     path("accounts/login/", account_views.login, name="account_login"),

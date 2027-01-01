@@ -14,6 +14,7 @@ from django_htmx.http import trigger_client_event
 from django_tables2 import RequestConfig
 from django_tables2 import SingleTableView
 
+from apps.achievements.checker import AchievementChecker
 from apps.dictionary.choices import (
     LanguageLevel,
     PartOfSpeech,
@@ -23,7 +24,6 @@ from apps.dictionary.choices import (
 from apps.dictionary.forms import NewDictionaryWordForm
 from apps.dictionary.models import Topic, Word
 from apps.dictionary.tables.dictionary import DictionaryTable
-from apps.progress.achievements import AchievementChecker
 from apps.progress.models import UserSRS
 from redis_service import r
 

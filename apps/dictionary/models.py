@@ -98,7 +98,7 @@ class Word(LifecycleModel):
 
     @hook(AFTER_CREATE)
     def on_word_created(self):
-        from apps.progress.achievements import AchievementChecker
+        from apps.achievements.checker import AchievementChecker
 
         checker = AchievementChecker(self.user)
         checker.check_word_count()

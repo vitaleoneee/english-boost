@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     # Registration of manual applications
     "apps.core.apps.CoreConfig",
     "apps.progress.apps.ProgressConfig",
+    "apps.achievements.apps.AchievementsConfig",
     "apps.dictionary.apps.DictionaryConfig",
     # Other
     "django_extensions",
@@ -74,7 +75,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "django_htmx.middleware.HtmxMiddleware",
-    "apps.progress.middleware.DailyCheckMiddleware",
+    "apps.achievements.middleware.DailyCheckMiddleware",
     "allauth.account.middleware.AccountMiddleware",
     "eagle.middleware.EagleWarnUnusedMiddleware",
 ]
@@ -91,7 +92,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
-                "config.context_processors.unseen_achievements",
+                "apps.achievements.context_processors.unseen_achievements",
             ],
         },
     },

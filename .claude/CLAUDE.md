@@ -47,17 +47,18 @@ uv run --extra dev pytest
 uv run --extra dev pytest apps/dictionary/tests/views/test_add_word.py::test_learned_word_is_saved_without_srs
 ```
 
-Tests live in `apps/<app>/tests/`, in the app that owns the code performing the action (creating the SRS row on word add is a `dictionary` test). Shared fixtures are in the root `conftest.py`, app-specific ones in `apps/<app>/tests/conftest.py`. Its autouse fixture points `redis_service.r` at Redis database 15 and flushes it around every test. The `dictionary` app is covered (models, form, views, `sync_topics`); `progress` and `core` have no tests yet (issue #15).
+Tests live in `apps/<app>/tests/`, in the app that owns the code performing the action (creating the SRS row on word add is a `dictionary` test). Shared fixtures are in the root `conftest.py`, app-specific ones in `apps/<app>/tests/conftest.py`. Its autouse fixture points `redis_service.r` at Redis database 15 and flushes it around every test. The `dictionary` app is covered (models, form, views, `sync_topics`); `achievements`, `progress` and `core` have no tests yet (issue #15).
 
 ## Architecture
 
 Settings are the `config.settings.base` module (`manage.py`, `wsgi.py`); Unfold admin config is in `config/settings/unfold.py`. Because `BASE_DIR` is the `config/` directory, repo-root paths are written as `BASE_DIR.parent / ...`.
 
-Three apps under `apps/`:
+Four apps under `apps/`:
 
 - `core`: landing page, contact form, toast endpoint, custom password validator.
 - `dictionary`: `Word` (owned by a user) and `Topic`; adding, filtering and deleting words.
-- `progress`: SRS review and achievements.
+- `progress`: SRS review.
+- `achievements`: achievement models, grant checks, daily-check middleware, page and toast context processor.
 
 Allauth views are wired one by one in `config/urls.py` (`allauth.urls` is not included), with templates in the root `templates/account/`.
 
@@ -67,7 +68,7 @@ Allauth views are wired one by one in `config/urls.py` (`allauth.urls` is not in
 
 ### HTMX
 
-The SRS and dictionary views return partials for HTMX requests. They fire `srsReviewed` / `wordDeleted`, which make the page reload the toasts from `core:toasts`. Unseen achievements reach templates through the `config.context_processors.unseen_achievements` context processor.
+The SRS and dictionary views return partials for HTMX requests. They fire `srsReviewed` / `wordDeleted`, which make the page reload the toasts from `core:toasts`. Unseen achievements reach templates through the `apps.achievements.context_processors.unseen_achievements` context processor.
 
 ### Redis
 
@@ -75,6 +76,6 @@ The client is `r` in the root `redis_service.py`. It holds per-user counters tha
 
 ### Achievements and topics are code-managed data
 
-- An achievement is defined in three places linked by `code`: `achievements.json` (the DB row, loaded by `sync_achievements`), `ACHIEVEMENT_TEXTS` in `progress/constants.py` (translatable title and text) and a grant rule in `progress/achievements.py` (most thresholds are lists in `constants.py`).
+- An achievement is defined in three places linked by `code`: `achievements.json` (the DB row, loaded by `sync_achievements`), `ACHIEVEMENT_TEXTS` in `achievements/constants.py` (translatable title and text) and a grant rule in `achievements/checker.py` (most thresholds are lists in `constants.py`).
 - Grant checks are called from the `Word` AFTER_CREATE hook, the SRS handler, `delete_selected_words` (a bulk delete, so no model hook fires) and `DailyCheckMiddleware`.
 - System topics live in `dictionary/topic_catalog.py` and are loaded by `sync_topics`, which deactivates topics removed from the catalog. Names are wrapped in `gettext_noop` and translated at display time.

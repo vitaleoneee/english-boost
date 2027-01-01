@@ -1,13 +1,11 @@
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.paginator import Paginator
 from django.shortcuts import render
 from django.utils import timezone
-from django.views.generic import TemplateView
 from django_htmx.http import trigger_client_event
 
 from apps.progress.forms import WordCheckForm
-from apps.progress.models import UserSRS, Achievement, UserAchievement
+from apps.progress.models import UserSRS
 from apps.progress.services.srs_handlers import handle_srs_post
 
 SRS_PAGE_SIZE = 20
@@ -62,27 +60,3 @@ def srs_technique(request):
         "progress/srs.html",
         get_srs_context(request, request.GET.get("page")),
     )
-
-
-class AchievementsView(LoginRequiredMixin, TemplateView):
-    template_name = "progress/achievements.html"
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-
-        all_achievements = Achievement.objects.all()
-        user_achievements = UserAchievement.objects.filter(
-            user=self.request.user
-        ).select_related("achievement")
-
-        earned_ids = {ua.achievement_id for ua in user_achievements}
-
-        context["selected"] = "achievements"
-        context["user_achievements"] = user_achievements
-        context["available_achievements"] = [
-            a for a in all_achievements if not a.is_secret and a.id not in earned_ids
-        ]
-        context["secret_achievements"] = [
-            a for a in all_achievements if a.is_secret and a.id not in earned_ids
-        ]
-        return context

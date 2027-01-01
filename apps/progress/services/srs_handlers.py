@@ -10,7 +10,7 @@ from apps.progress.constants import (
     SRS_WRONG_ANSWER_MSG,
 )
 from apps.progress.forms import WordCheckForm
-from apps.progress.achievements import AchievementChecker
+from apps.achievements.checker import AchievementChecker
 from apps.progress.models import UserSRS
 from redis_service import r
 

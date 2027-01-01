@@ -18,7 +18,7 @@ class DailyCheckMiddleware:
 
         if r.get(day_key) != today:
             r.set(day_key, today, ex=86400)
-            from apps.progress.achievements import AchievementChecker
+            from apps.achievements.checker import AchievementChecker
 
             checker = AchievementChecker(request.user)
             checker.check_day_count()
@@ -28,7 +28,7 @@ class DailyCheckMiddleware:
             night_key = f"{request.user.username}:{request.user.id}:last_night_check"
             if r.get(night_key) != today:
                 r.set(night_key, today, ex=86400)
-                from apps.progress.achievements import AchievementChecker
+                from apps.achievements.checker import AchievementChecker
 
                 checker = AchievementChecker(request.user)
                 checker.check_night_achievement()

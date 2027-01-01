@@ -1,4 +1,4 @@
-from apps.progress.models import UserAchievement
+from apps.achievements.models import UserAchievement
 
 
 def unseen_achievements(request):

@@ -41,7 +41,7 @@ def test_same_word_other_user_allowed(word, django_user_model):
     Word.objects.create(user=other_user, english_name="apple", russian_name="яблоко")
 
 
-@patch("apps.progress.achievements.AchievementChecker")
+@patch("apps.achievements.checker.AchievementChecker")
 def test_hook_on_create_word(checker_class: MagicMock, user):
     word = Word.objects.create(user=user, english_name="tea", russian_name="чай")
     word.russian_name = "чаёк"  # Hook will not be called when a field changes
