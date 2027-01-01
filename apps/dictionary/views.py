@@ -176,7 +176,7 @@ def delete_selected_words(request):
 
             # 07.07.2026
             # This behavior is not implemented via a hook
-            # because `qs.delete()` (a bulk update) is executed,
+            # because `qs.delete()` (a bulk delete) is executed,
             # rather than the deletion of an individual instance
             checker = AchievementChecker(request.user)
             checker.check_deleted_words()
