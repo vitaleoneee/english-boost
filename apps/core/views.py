@@ -1,6 +1,5 @@
-import os
-
-from django.core.mail import send_mail
+from django.conf import settings
+from django.core.mail import EmailMessage
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
 from django.utils.translation import gettext_lazy as _
@@ -42,15 +41,17 @@ def send_features_view(request):
     full_name = form.cleaned_data["full_name"]
     email = form.cleaned_data["email"]
     message = form.cleaned_data["message"]
-    from_email = f"{full_name} <{email}>"
 
     try:
-        send_mail(
+        # The user's address goes to Reply-To: mail servers reject or rewrite
+        # a sender that is not the authenticated account
+        EmailMessage(
             subject=f"Message from {full_name} ({email})!",
-            message=message,
-            from_email=from_email,
-            recipient_list=[os.environ.get("EMAIL_HOST_USER")],
-        )
+            body=message,
+            from_email=settings.EMAIL_HOST_USER,
+            to=[settings.EMAIL_HOST_USER],
+            reply_to=[email],
+        ).send()
         return render(
             request,
             "core/partials/send_form_btn.html",

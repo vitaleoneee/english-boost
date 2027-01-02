@@ -47,7 +47,7 @@ uv run --extra dev pytest
 uv run --extra dev pytest apps/dictionary/tests/views/test_add_word.py::test_learned_word_is_saved_without_srs
 ```
 
-Tests live in `apps/<app>/tests/`, in the app that owns the code performing the action (creating the SRS row on word add is a `dictionary` test). Shared fixtures are in the root `conftest.py`, app-specific ones in `apps/<app>/tests/conftest.py`. Its autouse fixture points `redis_service.r` at Redis database 15 and flushes it around every test. The `dictionary` app is covered (models, form, views, `sync_topics`); `achievements`, `progress` and `core` have no tests yet (issue #15).
+Tests live in `apps/<app>/tests/`, in the app that owns the code performing the action (creating the SRS row on word add is a `dictionary` test). Shared fixtures are in the root `conftest.py`, app-specific ones in `apps/<app>/tests/conftest.py`. Its autouse fixture points `redis_service.r` at Redis database 15 and flushes it around every test. The `dictionary` app (models, form, views, `sync_topics`) and the `achievements` app (models, checker, middleware, context processor, views, `sync_achievements`) are covered, as is `core` (views, form, password validator, template filter); `progress` has only one SRS answer test and is due for a rework (issue #15).
 
 ## Architecture
 
