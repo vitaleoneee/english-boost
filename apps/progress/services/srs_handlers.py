@@ -67,5 +67,12 @@ def handle_srs_post(request):
     elif is_correct:
         messages.success(request, SRS_CORRECT_ANSWER_MSG)
     else:
-        messages.error(request, SRS_WRONG_ANSWER_MSG.format(word.english_name))
+        messages.error(
+            request,
+            SRS_WRONG_ANSWER_MSG.format(
+                word=word.english_name,
+                translation=word.russian_name,
+                answer=form.cleaned_data["translate_input"],
+            ),
+        )
     return redirect_to_srs_page(request)

@@ -12,4 +12,7 @@ WORD_STATUS_LEARNED = "LEARNED"
 SRS_WORD_NOT_AVAILABLE_MSG = _("This word is not yet available for review.")
 SRS_CORRECT_ANSWER_MSG = _("Correct! The interval has been increased.")
 SRS_LEARNED_MSG = _("You have learned the word — {}!")
-SRS_WRONG_ANSWER_MSG = _('Incorrect. The word "{}" has been reset.')
+SRS_WRONG_ANSWER_MSG = _(
+    'Incorrect. "{word}" means "{translation}". '
+    'Your answer: "{answer}". The word has been reset.'
+)
