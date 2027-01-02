@@ -14,6 +14,10 @@ from redis_service import r
 logger = logging.getLogger(__name__)
 
 
+def is_night():
+    return timezone.localtime().hour < 5
+
+
 class AchievementChecker:
     def __init__(self, user):
         self.user = user
@@ -53,7 +57,7 @@ class AchievementChecker:
         return self.new_achievements
 
     def check_day_count(self):
-        date_today = timezone.now().date()
+        date_today = timezone.localdate()
         counter_key = f"{self.user.username}:{self.user.id}:day_counter"
         last_date_key = f"{self.user.username}:{self.user.id}:last_day_check"
 
@@ -70,8 +74,7 @@ class AchievementChecker:
         return self.new_achievements
 
     def check_night_achievement(self):
-        hours = timezone.localtime().hour
-        if 0 < hours < 5:
+        if is_night():
             self._try_grant_achievement("night-owl")
 
         return self.new_achievements

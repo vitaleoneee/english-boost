@@ -1,3 +1,5 @@
+from unittest.mock import MagicMock, patch
+
 from django.contrib import messages
 from django.contrib.messages import get_messages
 from django.urls import reverse
@@ -41,6 +43,20 @@ def test_success_delete_words(logged_in, user):
     assert orange not in words
 
     assert r.get(f"{user.username}:{user.id}:del_counter") == "2"
+
+
+@patch("apps.dictionary.views.AchievementChecker")
+def test_deleting_words_checks_achievements(
+    checker_class: MagicMock, logged_in, user, word
+):
+    logged_in.post(
+        DELETE_WORDS_URL,
+        {"selected_words": [word.id]},
+        headers={"HX-Request": "true"},
+    )
+
+    checker_class.assert_called_once_with(user)
+    checker_class.return_value.check_deleted_words.assert_called_once_with()
 
 
 def test_deleting_word_removes_its_srs(logged_in, user, word):
