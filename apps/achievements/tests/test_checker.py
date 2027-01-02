@@ -112,8 +112,10 @@ def test_srs_correct_streak(user, all_achievements, streak, expected):
         (29, ["first-day", "disciplined-learner", "like-clockwork"]),
     ],
 )
-def test_day_count(user, all_achievements, days_before, expected):
+def test_day_count(user, all_achievements, set_time, days_before, expected):
+    set_time(day=10, hour=12)
     set_counter(user, "day_counter", days_before)
+    set_counter(user, "last_day_check", "2026-01-09")
 
     assert AchievementChecker(user).check_day_count() == expected
 
@@ -123,6 +125,37 @@ def test_same_day_is_counted_once(user):
     AchievementChecker(user).check_day_count()
 
     assert r.get(f"{user.username}:{user.id}:day_counter") == "1"
+
+
+@pytest.mark.parametrize("last_day", ["2026-01-08", "2026-01-01"])
+def test_missed_day_restarts_the_count(user, set_time, last_day):
+    set_time(day=10, hour=12)
+    set_counter(user, "day_counter", 5)
+    set_counter(user, "last_day_check", last_day)
+
+    AchievementChecker(user).check_day_count()
+
+    assert r.get(f"{user.username}:{user.id}:day_counter") == "1"
+
+
+def test_every_other_day_is_not_days_in_a_row(user, all_achievements, set_time):
+    for day in range(1, 14, 2):  # 7 visits
+        set_time(day=day, hour=12)
+        AchievementChecker(user).check_day_count()
+
+    assert list(
+        UserAchievement.objects.values_list("achievement__code", flat=True)
+    ) == ["first-day"]
+
+
+def test_seven_days_in_a_row(user, all_achievements, set_time):
+    for day in range(1, 8):
+        set_time(day=day, hour=12)
+        AchievementChecker(user).check_day_count()
+
+    assert UserAchievement.objects.filter(
+        achievement__code="disciplined-learner"
+    ).exists()
 
 
 def test_night_owl_is_not_granted_during_the_day(user, all_achievements, set_time):

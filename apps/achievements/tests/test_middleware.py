@@ -34,34 +34,12 @@ def test_anonymous_user_is_not_checked(checker_class: MagicMock, visit):
 
 
 @patch("apps.achievements.checker.AchievementChecker")
-def test_day_is_checked_once_a_day(checker_class: MagicMock, visit, set_time, user):
+def test_every_visit_checks_the_day(checker_class: MagicMock, visit, set_time, user):
     set_time(day=10, hour=12)
-    visit()
-    set_time(day=10, hour=18)
     visit()
 
     checker_class.assert_called_once_with(user)
     checker_class.return_value.check_day_count.assert_called_once_with()
-
-
-@patch("apps.achievements.checker.AchievementChecker")
-def test_day_is_checked_again_next_day(checker_class: MagicMock, visit, set_time):
-    set_time(day=10, hour=12)
-    visit()
-    set_time(day=11, hour=12)
-    visit()
-
-    assert checker_class.return_value.check_day_count.call_count == 2
-
-
-@patch("apps.achievements.checker.AchievementChecker")
-def test_day_changes_at_local_midnight(checker_class: MagicMock, visit, set_time):
-    set_time(day=10, hour=23)
-    visit()
-    set_time(day=11, hour=1)
-    visit()
-
-    assert checker_class.return_value.check_day_count.call_count == 2
 
 
 @pytest.mark.parametrize("hour", [0, 1, 4])

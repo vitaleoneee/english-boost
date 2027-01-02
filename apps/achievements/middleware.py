@@ -15,15 +15,11 @@ class DailyCheckMiddleware:
     def _maybe_check_day(self, request):
         from apps.achievements.checker import AchievementChecker, is_night
 
-        today = str(timezone.localdate())
-        day_key = f"{request.user.username}:{request.user.id}:last_mw_check"
-
-        if r.get(day_key) != today:
-            r.set(day_key, today, ex=86400)
-            checker = AchievementChecker(request.user)
-            checker.check_day_count()
+        # The checker itself counts each day only once
+        AchievementChecker(request.user).check_day_count()
 
         if is_night():
+            today = str(timezone.localdate())
             night_key = f"{request.user.username}:{request.user.id}:last_night_check"
             if r.get(night_key) != today:
                 r.set(night_key, today, ex=86400)

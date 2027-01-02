@@ -1,4 +1,5 @@
 import logging
+from datetime import timedelta
 
 from django.utils import timezone
 
@@ -57,14 +58,20 @@ class AchievementChecker:
         return self.new_achievements
 
     def check_day_count(self):
-        date_today = timezone.localdate()
+        """Count days in a row. A missed day starts the count again."""
+        today = timezone.localdate()
         counter_key = f"{self.user.username}:{self.user.id}:day_counter"
         last_date_key = f"{self.user.username}:{self.user.id}:last_day_check"
 
         last_date = r.get(last_date_key)
-        if last_date is None or last_date != str(date_today):
+        if last_date == str(today):
+            return self.new_achievements
+
+        if last_date == str(today - timedelta(days=1)):
             r.incr(counter_key)
-            r.set(last_date_key, str(date_today))
+        else:
+            r.set(counter_key, 1)
+        r.set(last_date_key, str(today))
 
         day_count = int(r.get(counter_key) or 0)
         for threshold, code in TIME_ACHIEVEMENTS:
